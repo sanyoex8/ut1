@@ -55,10 +55,12 @@ try {
     await send('Page.navigate', {url: base});
     ok('開いて組み上がる', await waitFor(BOOT, 30000));
     ok('しまう部品が動き出す', await waitFor(SWREADY, 30000));
+    // 開き直す前のページに印を付けておき、印の無い（開き直した後の）ページで見る。印が無いと、開き直す前のページを見て先へ進んでしまう
+    await ev('window.__ut1Old = 1');
     await send('Page.reload', {});
-    ok('開き直すと、しまった部品で動く', await waitFor(BOOT + ' && !!navigator.serviceWorker.controller', 30000));
-    await waitFor("caches.has('ut1-fonts')", 8000);
-    await sleep(1500);
+    ok('開き直すと、しまった部品で動く', await waitFor('!window.__ut1Old && ' + BOOT + ' && !!navigator.serviceWorker.controller', 30000));
+    await waitFor("caches.has('ut1-fonts').then((h) => h && caches.open('ut1-fonts').then((c) => c.keys()).then((ks) => ks.some((k) => /fonts\\.gstatic\\.com/.test(k.url))))", 20000);
+    await sleep(1000);
     const keys = await ev("caches.keys().then((ns) => Promise.all(ns.map((n) => caches.open(n).then((c) => c.keys()).then((ks) => [n, ks.map((k) => k.url)]))))");
     const main = keys.find((k) => /^ut1-\d/.test(k[0]));
     const have = main ? main[1] : [];

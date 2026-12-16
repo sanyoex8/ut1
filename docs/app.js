@@ -73,6 +73,34 @@
         '<g class="mut" text-anchor="end">' + yl + '</g>' +
         '<g class="mut" text-anchor="middle">' + lab + '</g>' +
         '<text x="380" y="222" text-anchor="end" class="mut">探触子の位置（mm）・目盛は1 mmごと</text></svg>';
+    },
+    scan2: function () {
+      function X(w) { return (50 + w * 2.64).toFixed(1); }
+      function Y(p) { return (140 - p * 1.2).toFixed(1); }
+      function U(mm) { return (50 + (mm - 30) * 5.5).toFixed(1); }
+      function V(p) { return (334 - p * 1.3).toFixed(1); }
+      var H = [[0, 100], [25, 100], [50, 80], [75, 64], [100, 51], [125, 41]];
+      var pts = [[33, 0], [37, 10], [41, 20], [44, 30], [47, 40], [50, 53], [53, 64], [57, 70], [61, 64], [64, 53], [67, 40], [70, 30], [73, 20], [77, 10], [81, 0]];
+      var a = '', b = '', t = '', m;
+      function line(k) { return 'M' + H.map(function (p) { return X(p[0]) + ' ' + Y(p[1] * k); }).join('L'); }
+      for (m = 10; m < 100; m += 10) { a += 'M50 ' + Y(m) + 'H380'; b += 'M50 ' + V(m) + 'H380'; }
+      for (m = 25; m < 125; m += 25) a += 'M' + X(m) + ' 20V140';
+      for (m = 35; m < 90; m += 5) b += 'M' + U(m) + ' 204V334';
+      [0, 20, 40, 60, 80, 100].forEach(function (p) { t += '<text x="44" y="' + (+Y(p) + 4) + '">' + p + '</text><text x="44" y="' + (+V(p) + 4) + '">' + p + '</text>'; });
+      return '<svg class="dg" viewBox="0 0 400 376" role="img" aria-label="エコー高さ区分線の図と、左右走査の結果のグラフ">' +
+        '<text x="0" y="13">エコー高さ区分線（%）</text>' +
+        '<rect class="bx" x="50" y="20" width="330" height="120"/><path d="' + a + '" stroke="var(--line)" stroke-width="1"/>' +
+        '<path class="pr" d="' + line(1) + '"/><path class="pr" d="' + line(0.5) + '" stroke-dasharray="7 4"/><path class="pr" d="' + line(0.25) + '" stroke-dasharray="2 4"/>' +
+        '<text x="384" y="' + (+Y(41) + 4) + '">H</text><text x="384" y="' + (+Y(20.5) + 3) + '">M</text><text x="384" y="' + (+Y(10.25) + 7) + '">L</text>' +
+        '<g class="mut" text-anchor="middle">' + [0, 25, 50, 75, 100, 125].map(function (w) { return '<text x="' + X(w) + '" y="156">' + w + '</text>'; }).join('') + '</g>' +
+        '<text x="380" y="174" text-anchor="end" class="mut">ビーム路程（mm）</text>' +
+        '<text x="0" y="197">左右走査の結果：エコー高さ（%）</text>' +
+        '<rect class="bx" x="50" y="204" width="330" height="130"/><path d="' + b + '" stroke="var(--line)" stroke-width="1"/>' +
+        '<path d="M50 331H380" stroke="var(--mut)" stroke-width="6" stroke-dasharray="1 4.5"/>' +
+        '<path class="pr" d="M' + pts.map(function (p) { return U(p[0]) + ' ' + V(p[1]); }).join('L') + '"/>' +
+        '<g class="mut" text-anchor="end">' + t + '</g>' +
+        '<g class="mut" text-anchor="middle">' + [30, 40, 50, 60, 70, 80, 90].map(function (x) { return '<text x="' + U(x) + '" y="350">' + x + '</text>'; }).join('') + '</g>' +
+        '<text x="380" y="370" text-anchor="end" class="mut">探触子の位置（mm）・目盛は1 mmごと</text></svg>';
     }
   };
 

@@ -47,7 +47,7 @@
         if (!/不正解/.test($('#qex').textContent)) { ok('不正解の判定 ' + q2.id, false); break; }
         $('#qex [data-act=next]').click(); await sleep(5);
       }
-      ok('第7章をわざと全部まちがえる', wrong === 20, String(wrong));
+      ok('第7章をわざと全部まちがえる', wrong === window.UTQ.filter(function (x) { return x.ch === 7; }).length, String(wrong));
       ok('走査グラフの図が出る', sawFig);
       ok('解き直しのボタン', !!$('#quiz [data-act=retry]'));
       $('#quiz [data-act=retry]').click(); await sleep(5);
@@ -64,7 +64,7 @@
       await go('#drill');
       ok('ドリルの問題', vis($('#drill')) && !!$('#drill .qt'));
       var types = $$('#dr-k option').map(function (o) { return o.value; });
-      ok('ドリルの種類が14＋まぜる', types.length === 15, String(types.length));
+      ok('ドリルの種類が18＋まぜる', types.length === 19, String(types.length));
       var badT = [];
       for (var i = 1; i < types.length; i++) {
         for (var r = 0; r < 20; r++) {
@@ -113,7 +113,7 @@
       ok('途中の控えが残る', !!saved && saved.ans.filter(function (a) { return a >= 0; }).length === 1);
 
       await go('#guide');
-      ok('試験の案内', vis($('#v-guide')) && /16週間/.test($('#v-guide').textContent));
+      ok('試験の案内', vis($('#v-guide')) && /一次試験までの計画/.test($('#v-guide').textContent) && /正答率が低かった題目/.test($('#v-guide').textContent));
       var st = null; try { st = JSON.parse(localStorage.getItem('ut1-study-v1')); } catch (e) { /* なし */ }
       ok('解いた記録が残る', !!st && Object.keys(st.h).length > 30, st ? String(Object.keys(st.h).length) : 'null');
       /* 3版目：間をあけた復習・暗記カード・覚え方 */

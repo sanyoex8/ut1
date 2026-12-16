@@ -88,13 +88,13 @@
       for (m = 35; m < 90; m += 5) b += 'M' + U(m) + ' 204V334';
       [0, 20, 40, 60, 80, 100].forEach(function (p) { t += '<text x="44" y="' + (+Y(p) + 4) + '">' + p + '</text><text x="44" y="' + (+V(p) + 4) + '">' + p + '</text>'; });
       return '<svg class="dg" viewBox="0 0 400 376" role="img" aria-label="エコー高さ区分線の図と、左右走査の結果のグラフ">' +
-        '<text x="0" y="13">エコー高さ区分線（%）</text>' +
+        '<text x="50" y="13">エコー高さ区分線（%）</text>' +
         '<rect class="bx" x="50" y="20" width="330" height="120"/><path d="' + a + '" stroke="var(--line)" stroke-width="1"/>' +
         '<path class="pr" d="' + line(1) + '"/><path class="pr" d="' + line(0.5) + '" stroke-dasharray="7 4"/><path class="pr" d="' + line(0.25) + '" stroke-dasharray="2 4"/>' +
         '<text x="384" y="' + (+Y(41) + 4) + '">H</text><text x="384" y="' + (+Y(20.5) + 3) + '">M</text><text x="384" y="' + (+Y(10.25) + 7) + '">L</text>' +
         '<g class="mut" text-anchor="middle">' + [0, 25, 50, 75, 100, 125].map(function (w) { return '<text x="' + X(w) + '" y="156">' + w + '</text>'; }).join('') + '</g>' +
         '<text x="380" y="174" text-anchor="end" class="mut">ビーム路程（mm）</text>' +
-        '<text x="0" y="197">左右走査の結果：エコー高さ（%）</text>' +
+        '<text x="50" y="197">左右走査の結果：エコー高さ（%）</text>' +
         '<rect class="bx" x="50" y="204" width="330" height="130"/><path d="' + b + '" stroke="var(--line)" stroke-width="1"/>' +
         '<path d="M50 331H380" stroke="var(--mut)" stroke-width="6" stroke-dasharray="1 4.5"/>' +
         '<path class="pr" d="M' + pts.map(function (p) { return U(p[0]) + ' ' + V(p[1]); }).join('L') + '"/>' +

@@ -1,0 +1,120 @@
+/* PDF版の見た目：Web版の見た目の上に、紙とPDFのための直しを重ねる（公開しない） */
+:root{color-scheme:light}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff;overflow:visible}
+body::before{display:none}
+main.book{padding:0;margin:0}
+
+/* 改ページ */
+.cover{break-after:page}
+.part,.chap,.qset,.aset,.dset{break-before:page}
+h1,h2,h3,.sh,.qn,.ksh{break-after:avoid}
+.key,.hot,.mem,figure,.q,.an,.dq>li,.da>li,.plan li,tr,.toc2 li,.cv-meta,.keyrow{break-inside:avoid}
+p,li{orphans:2;widows:2}
+
+/* Web 専用の部品はかくす・章は全部出す */
+.nav2{display:none!important}
+.chap,.chap[hidden]{display:block!important;max-width:none}
+
+/* 横にはみ出させない（印刷では切れるため） */
+.scroll,.f{overflow:visible}
+.f{white-space:normal;overflow-wrap:anywhere}
+td,th{overflow-wrap:anywhere}
+/* 頁を数える印（印のある組みだけ）。要素を足さず ::before／::after で出す。表の行は最初のマスの ::after（スマホ用の ::before は見出しの字に使っている）。
+   左端に寄せる（右へはみ出すと Chrome が全体を縮めて刷り、最後の組みと合わなくなる）。書体は Arial に決める（Web フォントだとコロンが抜ける） */
+html.pass1 [data-mk]:not(td):not(th)::before,html.pass1 td[data-mk]::after,html.pass1 th[data-mk]::after{content:"@@MK:" attr(data-mk) "@@";position:absolute;left:0;font:400 2px/1 Arial,sans-serif;letter-spacing:0;text-indent:0;text-transform:none;color:#fff;white-space:nowrap}
+/* 囲みを割るときも、見出しだけを頁の下に残さない */
+.key,.mem,.hot{orphans:2;widows:2}
+.mem>b:first-child{break-after:avoid}
+.key>b:first-child+ul,.key>b:first-child+p,.hot>b:first-child+ul{break-before:avoid}
+
+/* 表紙 */
+.cover{display:flex;flex-direction:column;height:var(--ph);overflow:hidden}
+.cv-kind{font-size:15px;font-weight:700;color:var(--mut)}
+.cv-title{font:900 64px/1.02 "Zen Kaku Gothic New","BIZ UDPGothic",sans-serif;letter-spacing:-.02em;margin:14px 0 10px;color:var(--ink)}
+.cv-sub{font-size:18px;margin:0}
+.cv-scope{margin-top:auto;background:var(--scr);border-radius:12px;padding:8px 6px 2px}
+.cv-scope svg{display:block;width:100%;height:auto}
+.cv-scope text{font-family:"BIZ UDPGothic",sans-serif}
+.cv-cap{font-size:14px;color:var(--mut);margin:8px 0 0}
+.cv-meta{margin:auto 0 0;display:grid;font-size:14px}
+.cv-meta div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding:7px 0}
+.cv-meta dt{color:var(--mut)}
+.cv-meta dd{margin:0;font-weight:700}
+.sp .cv-title{font-size:46px}
+.sp .use{break-inside:auto;font-size:14px;line-height:1.55}
+.sp .cv-sub{font-size:16px}
+
+/* 部の見出し */
+.pt{font:900 32px/1.15 "Zen Kaku Gothic New","BIZ UDPGothic",sans-serif;margin:0 0 8px;color:var(--pri)}
+.lead{font-size:14px;color:var(--mut);margin:0 0 14px}
+.cnt{font:400 13px/1.2 "BIZ UDPGothic",sans-serif;color:var(--mut);margin-left:8px;white-space:nowrap}
+
+/* 目次 */
+.toc2{list-style:none;margin:0 0 18px;padding:0}
+.toc2 .grp{display:block;font:900 15px/1.3 "Zen Kaku Gothic New",sans-serif;color:var(--pri);margin:14px 0 2px;padding:0 0 3px;border-bottom:1.5px solid var(--pri)}
+.toc2 li{display:flex;align-items:baseline;gap:6px;padding:4px 0;font-size:14px;line-height:1.45}
+.toc2 a{color:var(--ink);text-decoration:none}
+.toc2 a.row{display:flex;align-items:baseline;gap:6px;width:100%}
+.toc2 .tt{flex:0 1 auto}
+.toc2 .tag{font-size:11px;padding:0 7px;margin-right:4px}
+.toc2 .dots{flex:1 1 1em;min-width:1em;border-bottom:1px dotted var(--mut);margin-bottom:4px}
+.toc2 .pp{white-space:nowrap;color:var(--pri);font-size:13px}
+.toc2 .pp+.pp{margin-left:8px}
+.toc2 .pg{display:inline-block;min-width:2.1em;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-size:14px}
+.toc2 .pp,.toc2 .pg{flex:none}
+.use ul li{margin:2px 0}
+
+/* 問題集 */
+.sh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0 0 6px}
+.sh h2{margin:0}
+.q{padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.qn{display:flex;align-items:baseline;gap:10px;margin:0 0 4px}
+.qn b{font:900 17px/1.2 "Zen Kaku Gothic New",sans-serif;color:var(--pri)}
+.qn .id{font-size:12px;color:var(--mut)}
+.qn .ok{margin-left:auto;font-weight:700;color:var(--pri);white-space:nowrap}
+.qx{margin:0 0 6px}
+.cs{list-style:none;margin:0;padding:0;counter-reset:c;display:grid;gap:4px}
+.cs li{counter-increment:c;display:grid;grid-template-columns:1.9em minmax(0,1fr);gap:4px;line-height:1.6}
+.cs li::before{content:counter(c);display:block;width:1.45em;height:1.45em;line-height:1.38em;margin-top:.12em;text-align:center;border:1.2px solid var(--mut);border-radius:50%;font-size:13px;font-weight:700;color:var(--mut)}
+.keyrow{display:flex;flex-wrap:wrap;gap:4px 14px;background:var(--pan);border-radius:8px;padding:8px 12px;margin:0 0 6px;font-size:14px}
+.keyrow span{white-space:nowrap}
+.keyrow b{color:var(--pri)}
+.an{padding:9px 0 10px;border-bottom:1px solid var(--line)}
+.an .ac{font-weight:700;margin:0 0 2px}
+.an .ae{margin:0}
+
+/* A4 では、図のある問題を横に並べて短くする（1つのグラフ＝図の右に選択肢・上下2つのグラフ＝左右に並べて、選択肢は下に1行） */
+.a4 .q.fg{display:grid;grid-template-columns:350px minmax(0,1fr);column-gap:28px;align-items:center}
+.a4 .q.fg .qn,.a4 .q.fg .qx{grid-column:1/-1}
+.a4 .q.fg figure{margin:4px 0 0}
+.a4 .q.scan2 figure{grid-column:1/-1;display:grid;grid-template-columns:386px 386px;gap:14px;align-items:start}
+.a4 .q.scan2 .cs{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
+
+/* 暗記カード */
+.ksh{font-size:19px;margin:20px 0 6px}
+.kl{font-size:14px}
+.kl thead th{white-space:nowrap}
+
+/* A4：受験案内の計画の行間を少しつめる（最後の2行だけが次のページへ出ないように） */
+.a4 .plan li{padding:8px 0}
+
+/* スマホ用：Web版の幅600px以下の形を当てる（印刷では Chrome が画面の幅で判定し、自動では当たらないため） */
+.sp table{font-size:13px}
+.sp th,.sp td{padding:6px 4px}
+.sp .plan li{grid-template-columns:1fr;gap:2px}
+.sp .q.scan2 .cs{grid-template-columns:1fr 1fr}
+.sp .kl thead{display:none}
+.sp .kl tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+.sp .kl td{display:block;border:0;padding:2px 0}
+.sp .kl td:first-child{width:auto}
+.sp .kl td::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mut)}
+.sp .kl td.nm{display:none}
+
+/* 計算ドリル */
+.dt h3{display:flex;align-items:baseline;gap:8px;margin:16px 0 6px;font-size:17px}
+.dn{font:900 15px/1 "Zen Kaku Gothic New",sans-serif;color:#fff;background:var(--pri);border-radius:6px;padding:4px 7px}
+.dq,.da{margin:0;padding-left:1.5em}
+.dq li,.da li{margin:0 0 10px}
+.blank{display:block;color:var(--mut);margin-top:4px}
+.da .work{margin-top:4px;font-size:14px;padding:8px 12px}

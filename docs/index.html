@@ -105,7 +105,7 @@ select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);b
 .work{font-size:15px;background:var(--pan);border-radius:9px;padding:10px 14px;margin-top:12px;white-space:pre-wrap}
 .plan{list-style:none;padding:0;margin:0;display:grid;gap:0}
 .plan li{display:grid;grid-template-columns:7.5em 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
-.plan .t{font:900 17px/1.3 "Zen Kaku Gothic New",sans-serif;color:var(--pri)}
+.plan .t{font:900 17px/1.3 "Zen Kaku Gothic New",sans-serif;color:var(--pri);word-break:keep-all}
 .cols{display:grid;gap:22px}@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
 .note{font-size:14px;color:var(--mut)}
 .dg .mut text{fill:var(--mut)}.dg .red{fill:var(--flaw)}
@@ -514,10 +514,10 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <h3>探触子の表示の読み方</h3>
 <div class="scroll"><table>
 <tr><th>表示</th><th>意味</th></tr>
-<tr><td><b>5Z20N</b></td><td>5 MHz・PZT（Z）・直径20 mm・垂直（N）</td></tr>
-<tr><td><b>5Z10×10A70</b></td><td>5 MHz・PZT・10 mm×10 mm・斜角（A）・屈折角70°</td></tr>
-<tr><td><b>2Z10×10A45</b></td><td>2 MHz・PZT・10 mm×10 mm・斜角・屈折角45°</td></tr>
-<tr><td><b>5Z10/2NDF10</b></td><td>5 MHz・PZT・直径10 mm を2つに分けた（10/2）・垂直（N）・二振動子（D）・ビームが交わる深さ10 mm（F10）</td></tr>
+<tr><td class="nb"><b>5Z20N</b></td><td>5 MHz・PZT（Z）・直径20 mm・垂直（N）</td></tr>
+<tr><td class="nb"><b>5Z10×10A70</b></td><td>5 MHz・PZT・10 mm×10 mm・斜角（A）・屈折角70°</td></tr>
+<tr><td class="nb"><b>2Z10×10A45</b></td><td>2 MHz・PZT・10 mm×10 mm・斜角・屈折角45°</td></tr>
+<tr><td class="nb"><b>5Z10/2NDF10</b></td><td>5 MHz・PZT・直径10 mm を2つに分けた（10/2）・垂直（N）・二振動子（D）・ビームが交わる深さ10 mm（F10）</td></tr>
 </table></div>
 <div class="mem"><b>覚え方</b>読む順は「周波数 → 材料 → 大きさ → 形式 → 屈折角」で、数字と文字が交互に並ぶ。N は垂直、A は斜角（英語の Normal・Angle と結ぶと覚えやすい）。D が付けば二振動子（Double）、I は水浸（Immersion）。</div>
 <h3>ケーブルと接触媒質</h3>
@@ -1110,7 +1110,7 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <li><span class="t">毎日</span><span><b>今日の復習</b>を10〜15分（暗記カードと、問題集の「今日の復習」）。忘れかけた頃にもう一度思い出すのが、いちばん覚えられるやり方です。スマホでも開けます。</span></li>
 <li><span class="t">12月</span><span>協会の教科書と問題集を注文（協会サイトのマイページ）。訓練40時間と視力証明の段取りを決める。テキスト第1〜3章（基礎・音場・dB）。計算ドリルを毎日10分。</span></li>
 <li><span class="t">1月前半</span><span>第4〜5章（装置・試験片・調整）。協会サイトで春期の日程表と申請書を確認。</span></li>
-<li><span class="t">1月下旬〜2月上旬</span><span><b>受験申請</b>（簡易書留・必着）。第6〜7章（垂直探傷・斜角探傷・JIS G 0801・JIS Z 3060）。</span></li>
+<li><span class="t">1月下旬〜<wbr>2月上旬</span><span><b>受験申請</b>（簡易書留・必着）。第6〜7章（垂直探傷・斜角探傷・JIS G 0801・JIS Z 3060）。</span></li>
 <li><span class="t">2月</span><span>このページの問題集と協会の問題集を1周。まちがえた問題だけ2周目（今日の復習は毎日つづける）。協会の「NDTフラッシュ」のUTレベル1の回を読む。</span></li>
 <li><span class="t">3月上旬</span><span>受験票が届く（写真・署名）。模擬試験を3回以上、一般・専門とも安定して70 %を超えるまで。暗記カードの一覧（直前まとめ）で、答えをかくして全部言えるか確かめる。</span></li>
 <li><span class="t">3月下旬</span><span><b>一次試験</b>（120分・関数電卓）。前の日は暗記カードの一覧を通して読む。</span></li>

@@ -83,7 +83,7 @@
       var pm1 = !!$('#dr-pm'); $('#dr-in').value = '6'; if (pm1) $('#dr-pm').click(); var v1 = $('#dr-in').value; if (pm1) $('#dr-pm').click();
       ok('符号のボタンでマイナスを付け外し（dB）', pm1 && v1 === '-6' && $('#dr-in').value === '6', [pm1, v1, $('#dr-in').value].join(' '));
       $('#dr-in').value = '-8'; $('#dr-ck').click();
-      ok('マイナスの答えを読む', /あなたの答え：-8/.test($('#dr-res').textContent), $('#dr-res').textContent.slice(0, 50));
+      ok('マイナスの答えを読む', /あなたの答え：−8　答え：[−\d]/.test($('#dr-res').textContent), $('#dr-res').textContent.slice(0, 50));
       $('#dr-k').value = 'wl'; $('#dr-k').dispatchEvent(new Event('change'));
       ok('マイナスにならない種類には符号のボタンを出さない', !$('#dr-pm'));
 

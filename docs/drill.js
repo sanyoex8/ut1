@@ -6,6 +6,8 @@
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   function fx(v, n) { return Number(v).toFixed(n); }
+  /* マイナスの数は、本文や問題と同じ「−」で見せる（答え合わせに使う a は数のまま） */
+  function mn(s) { return String(s).replace(/(^|[^0-9A-Za-z])-(?=\d)/g, '$1−'); }
   function deg(s) { return Math.asin(s) / D; }
   function lg(v) { return Math.log(v) / Math.LN10; }
   var MED = [['鋼の縦波', 5900], ['鋼の横波', 3230], ['水', 1480], ['アクリル樹脂の縦波', 2730]];
@@ -137,6 +139,7 @@
     }}
   ];
   function shuffleR(a) { return Math.random() < 0.5 ? a.slice() : a.slice().reverse(); }
+  TYPES.forEach(function (t) { var g = t.g; t.g = function () { var p = g(); p.w = mn(p.w); return p; }; });
   G.UTDrillTypes = TYPES;
 
   var U = G.UT;
@@ -170,7 +173,7 @@
     var ok = !show && Math.abs(v - cur.p.a) <= cur.p.t;
     var s = U.S.d[cur.t.k] || {n: 0, c: 0}; s.n++; if (ok) s.c++; U.S.d[cur.t.k] = s; U.save();
     $('#dr-res').innerHTML = '<div class="ex" role="status"><b class="' + (ok ? '' : 'ng') + '">' + (show ? '答え' : ok ? '正解' : '不正解') + '</b>　' +
-      (show ? '' : 'あなたの答え：' + U.esc(String(v)) + '　') + '答え：' + Number(cur.p.a).toFixed(cur.p.d) + ' ' + U.esc(cur.p.u) +
+      (show ? '' : 'あなたの答え：' + U.esc(mn(v)) + '　') + '答え：' + mn(Number(cur.p.a).toFixed(cur.p.d)) + ' ' + U.esc(cur.p.u) +
       '<div class="work">' + U.fmt(cur.p.w) + '</div></div><div class="nav2"><button class="btn" type="button" data-dr="next">次の問題</button></div>';
     $('#dr-in').disabled = true;
     var nb = box.querySelector('[data-dr=next]'); if (nb) nb.focus({preventScroll: true});

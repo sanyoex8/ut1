@@ -25,30 +25,40 @@
       $('#ch6 [data-quiz]').click(); await sleep(40);
       ok('章の問題ボタンで問題集', vis($('#quiz')) && $('#qf-ch').value === '6' && $$('#quiz .ch').length === 4);
 
-      var n = 0, guard = 0;
+      var n = 0, guard = 0, noRef = [], badPic = [], nPic = 0;
       while ($('#quiz .ch') && guard++ < 200) {
         var q = qOf('#quiz .qh span');
+        if (q.cf) { nPic++; if ($$('#quiz .chs.fig4 .ch svg.as').length !== 4) badPic.push(q.id); }
+        else if ($$('#quiz .ch svg').length) badPic.push(q.id + '（文の問題に図）');
+        if (!!(q.fig || q.sc) !== !!$('#quiz figure svg')) badPic.push(q.id + '（問題の図）');
         var b = $$('#quiz .ch').filter(function (x) { return +x.getAttribute('data-k') === q.a; })[0];
         b.click(); n++;
         var t = $('#qex').textContent;
         if (!/正解/.test(t) || /不正解/.test(t)) { ok('正解の判定 ' + q.id, false, t.slice(0, 40)); break; }
+        if (!$('#qex .ref') || $('#qex .ref').textContent.trim().length < 8) noRef.push(q.id);
         $('#qex [data-act=next]').click(); await sleep(5);
       }
       var n6 = window.UTQ.filter(function (x) { return x.ch === 6; }).length;
       ok('第6章を全部正解で解く', n === n6, n + '/' + n6);
       ok('結果が100 %', /100 %/.test($('#quiz').textContent));
+      ok('答えの後に根拠が出る（第6章の全部）', noRef.length === 0, noRef.join(','));
+      ok('図を選ぶ問題は、図が4つ出る（第6章）', badPic.length === 0 && nPic >= 3 && nPic === window.UTQ.filter(function (x) { return x.ch === 6 && x.cf; }).length, nPic + '問 ' + badPic.join(','));
 
       $('#qf-ch').value = '7'; $('#qf-p').value = ''; $('#qf-m').value = 'all'; $('#qf-go').click(); await sleep(5);
-      var sawFig = false, wrong = 0; guard = 0;
+      var sawFig = 0, sawPic = 0, wrong = 0; guard = 0;
       while ($('#quiz .ch') && guard++ < 200) {
         var q2 = qOf('#quiz .qh span');
-        if (q2.fig) sawFig = !!$('#quiz figure svg');
+        if ((q2.fig || q2.sc) && $('#quiz figure svg')) sawFig++;
+        if (q2.cf && $$('#quiz .chs.fig4 .ch svg.as').length === 4) sawPic++;
         $$('#quiz .ch').filter(function (x) { return +x.getAttribute('data-k') !== q2.a; })[0].click(); wrong++;
         if (!/不正解/.test($('#qex').textContent)) { ok('不正解の判定 ' + q2.id, false); break; }
         $('#qex [data-act=next]').click(); await sleep(5);
       }
       ok('第7章をわざと全部まちがえる', wrong === window.UTQ.filter(function (x) { return x.ch === 7; }).length, String(wrong));
-      ok('走査グラフの図が出る', sawFig);
+      ok('走査グラフの図が出る', sawFig >= 3 && sawFig === window.UTQ.filter(function (x) { return x.ch === 7 && (x.fig || x.sc); }).length, String(sawFig));
+      ok('図を選ぶ問題は、図が4つ出る（第7章）', sawPic >= 1 && sawPic === window.UTQ.filter(function (x) { return x.ch === 7 && x.cf; }).length, String(sawPic));
+      var noFig = window.UTQ.filter(function (x) { return (x.fig || x.sc) && !/<svg[\s\S]*<\/svg>/.test(window.UTF.stem(x, window.UT.FIG)); }).map(function (x) { return x.id; });
+      ok('図のある問題は、どれも図が描ける（斜角探触子の図は名前の番号が3つ）', noFig.length === 0 && window.UTQ.filter(function (x) { return x.fig === 'probe'; }).length === 1 && /［1］.*［2］.*［3］/.test(window.UT.FIG.probe()), noFig.join(','));
       ok('解き直しのボタン', !!$('#quiz [data-act=retry]'));
       $('#quiz [data-act=retry]').click(); await sleep(5);
       ok('解き直しが始まる', $$('#quiz .ch').length === 4);
@@ -64,7 +74,7 @@
       await go('#drill');
       ok('ドリルの問題', vis($('#drill')) && !!$('#drill .qt'));
       var types = $$('#dr-k option').map(function (o) { return o.value; });
-      ok('ドリルの種類が18＋まぜる', types.length === 19, String(types.length));
+      ok('ドリルの種類が22＋まぜる', types.length === 23 && window.UTDrillTypes.length === 22, String(types.length));
       var badT = [];
       for (var i = 1; i < types.length; i++) {
         for (var r = 0; r < 20; r++) {
@@ -113,6 +123,16 @@
       ok('途中の控えが残る', !!saved && saved.ans.filter(function (a) { return a >= 0; }).length === 1);
 
       await go('#guide');
+      ok('問題集と案内から、もとにした資料へ行ける', !!$('#v-guide a[href="#src"]') && !!$('#v-quiz a[href="#src"]'));
+      $('#v-guide a[href="#src"]').click(); await sleep(40);
+      ok('もとにした資料のページ', location.hash === '#src' && vis($('#v-src')) && $$('#srcs table').length === 2 && $$('#srcs a').length >= 40, $$('#srcs a').length + '件');
+      var codes = {}, lost = [];
+      window.UTQ.forEach(function (x) { if (!x.r || !x.r.length) lost.push(x.id); (x.r || []).forEach(function (c) { codes[c] = 1; }); });
+      Object.keys(codes).forEach(function (c) { try { if (!window.UTR.one(c)) lost.push(c); } catch (e) { lost.push(c); } });
+      ok('全部の問題に根拠があり、どれも資料の一覧にある', lost.length === 0, window.UTQ.length + '問・資料 ' + Object.keys(codes).length + ' ' + lost.join(','));
+      var hosts = $$('#srcs a').map(function (a) { return a.hostname; }).filter(function (v, i, l) { return l.indexOf(v) === i; });
+      ok('資料の行き先は、協会・JISC・保存庫だけ', hosts.every(function (h) { return /(^|\.)(jsndi\.jp|jisc\.go\.jp|web\.archive\.org)$/.test(h); }), hosts.join(' '));
+      await go('#guide');
       ok('試験の案内', vis($('#v-guide')) && /一次試験までの計画/.test($('#v-guide').textContent) && /正答率が低かった題目/.test($('#v-guide').textContent));
       var st = null; try { st = JSON.parse(localStorage.getItem('ut1-study-v1')); } catch (e) { /* なし */ }
       ok('解いた記録が残る', !!st && Object.keys(st.h).length > 30, st ? String(Object.keys(st.h).length) : 'null');
@@ -141,7 +161,7 @@
       ok('カードが出る', vis($('#fc')) && !!$('#kcard [data-kc=show]'));
       ok('新しいカードは1日10枚', /1 \/ 10$/.test($('#fc .stat').textContent), $('#fc .stat').textContent);
       var tot = $$('#kbox .kcol b').reduce(function (s, b) { return s + (+b.textContent); }, 0);
-      ok('覚え具合の帯に全カード', tot === window.UTC.length && window.UTC.length >= 70, tot + ' / ' + window.UTC.length);
+      ok('覚え具合の帯に全カード', tot === window.UTC.length && window.UTC.length >= 150, tot + ' / ' + window.UTC.length);
       var idA = $('#fc').getAttribute('data-id');
       $('#kcard [data-kc=show]').click();
       ok('答えと3つのボタン', !!$('#fc .fcb') && $$('#fc .kg').length === 3);

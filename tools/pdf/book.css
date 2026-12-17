@@ -9,6 +9,11 @@ main.book{padding:0;margin:0}
 .cover{break-after:page}
 .part,.chap,.qset,.aset,.dset{break-before:page}
 h1,h2,h3,.sh,.qn,.ksh{break-after:avoid}
+/* 表のすぐ下の注（※ など）は、表の最後の行と同じページに */
+.scroll+.note{break-before:avoid}
+/* 最後の1〜4行だけが次のページにこぼれる部は、行の間を少し詰めて収める */
+.a4 #p-guide{line-height:1.66}
+.sp #ch9{line-height:1.5}
 .key,.hot,.mem,figure,.q,.an,.dq>li,.da>li,.plan li,tr,.toc2 li,.cv-meta,.keyrow{break-inside:avoid}
 p,li{orphans:2;widows:2}
 
@@ -90,6 +95,19 @@ html.pass1 [data-mk]:not(td):not(th)::before,html.pass1 td[data-mk]::after,html.
 .a4 .q.fg figure{margin:4px 0 0}
 .a4 .q.scan2 figure{grid-column:1/-1;display:grid;grid-template-columns:386px 386px;gap:14px;align-items:start}
 .a4 .q.scan2 .cs{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
+
+/* 図を選ぶ問題：A4 は4つを横1列、スマホ用は2つずつ */
+.q.cf4 .cs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.a4 .q.cf4 .cs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.q.cf4 .cs li{grid-template-columns:minmax(0,1fr);gap:2px}
+.q.cf4 .as{display:block;width:100%;height:auto}
+.q.fg.one .as{width:100%;height:auto;max-width:300px}
+
+/* 根拠の行と、もとにした資料 */
+.an .ref{font-size:12px;line-height:1.5;margin:3px 0 0}
+#p-src ul{margin:6px 0 10px}
+#p-src li{margin:1px 0}
+table.src{font-size:13px}
 
 /* 暗記カード */
 .ksh{font-size:19px;margin:20px 0 6px}

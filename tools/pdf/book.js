@@ -12,7 +12,7 @@
   function build() {
     var U = window.UT, Q = window.UTQ || [], C = window.UTC || [], T = window.UTDrillTypes || [];
     if (!U) { problems.push('UT が読めない'); return; }
-    var esc = U.esc, fmt = U.fmt, FIG = U.FIG || {};
+    var esc = U.esc, fmt = U.fmt, FIG = U.FIG || {}, F = window.UTF, R = window.UTR;
     var qp = new URLSearchParams(location.search);
     var V = qp.get('v') === 'sp' ? 'sp' : 'a4', PASS1 = qp.get('pass') === '1';
     var Z = {a4: {w: 210, h: 297, m: [14, 15, 16], sc: 0.85, label: 'A4（PC・印刷用）'},
@@ -28,7 +28,7 @@
     function art(n) { return document.getElementById('ch' + n); }
     function title(n) { var a = art(n); return a ? a.getAttribute('data-title') : '第' + n + '章'; }
     function tag(n) { var a = art(n), t = a && a.querySelector('.tag'); return t ? t.outerHTML : ''; }
-    function fx(v, d) { return Number(v).toFixed(d).replace(/^-/, '−'); }
+    function fx(v, d) { return window.UTDrillFx(v, d).replace(/^-/, '−'); }
     /* 上下2つのグラフの図は、A4 では左右に並べる（同じ絵を上と下に切って見せる）。ページの下に大きな白い所を作らないため */
     function figHtml(k) {
       var s = FIG[k](), m = s.match(/viewBox="0 0 400 (\d+)"/), cut = {scan2: 182}[k];
@@ -40,6 +40,7 @@
     /* テキスト：章を全部出し、頭に印 */
     chaps.forEach(function (a) { a.hidden = false; a.setAttribute('data-mk', a.id); });
     $('#p-guide').setAttribute('data-mk', 'p-guide');
+    $('#p-src').setAttribute('data-mk', 'p-src');
 
     /* 表紙 */
     var VER = $('#cover').getAttribute('data-ver') || '';
@@ -88,20 +89,20 @@
     qchs.forEach(function (c, k) {
       var list = Q.filter(function (q) { return q.ch === c; });
       hq += '<section class="qset" id="q' + c + '" data-mk="q' + c + '">' +
-        (k === 0 ? '<h1 class="pt">問題集</h1><p class="lead">本試験と同じ「正しいものを一つ選べ」の四択、' + Q.length + '問です。各章の問題のすぐ後のページに、解答と解説があります。問題の番号の横の G101 などは Web 版の番号です。</p>' : '') +
+        (k === 0 ? '<h1 class="pt">問題集</h1><p class="lead">本試験と同じ「正しいものを一つ選べ」の四択、' + Q.length + '問です。各章の問題のすぐ後のページに、解答と解説があります。解説の下の「根拠」は、もとにした協会の類題や JIS の箇条です。問題の番号の横の G101 などは Web 版の番号です。</p>' : '') +
         '<div class="sh">' + tag(c) + '<h2>第' + c + '章　' + esc(title(c)) + '</h2><span class="cnt">' + list.length + '問</span></div>';
       list.forEach(function (q, i) {
-        hq += '<div class="q' + (q.fig ? ' fg ' + q.fig : '') + '"><div class="qn"><b>問' + (i + 1) + '</b><span class="id">' + esc(q.id) + (q.calc ? '・計算' : '') + '</span></div>' +
+        hq += '<div class="q' + (q.fig ? ' fg ' + q.fig : q.sc ? ' fg ' + (q.sc.x ? 'scan1' : 'one') : q.cf ? ' cf4' : '') + '"><div class="qn"><b>問' + (i + 1) + '</b><span class="id">' + esc(q.id) + (q.calc ? '・計算' : '') + '</span></div>' +
           '<div class="qx">' + fmt(q.q) + '</div>' +
-          (q.fig && FIG[q.fig] ? '<figure>' + figHtml(q.fig) + '</figure>' : '') +
-          '<ol class="cs">' + q.c.map(function (t) { return '<li><span>' + fmt(t) + '</span></li>'; }).join('') + '</ol></div>';
+          (q.fig && FIG[q.fig] ? '<figure>' + figHtml(q.fig) + '</figure>' : F.stem(q, FIG)) +
+          '<ol class="cs">' + q.c.map(function (t, k) { return '<li>' + F.choice(q, k, fmt) + '</li>'; }).join('') + '</ol></div>';
       });
       hq += '</section><section class="aset" id="a' + c + '" data-mk="a' + c + '">' +
         '<div class="sh"><h2>第' + c + '章　解答と解説</h2></div>' +
         '<div class="keyrow">' + list.map(function (q, i) { return '<span>問' + (i + 1) + ' <b>' + (q.a + 1) + '</b></span>'; }).join('') + '</div>';
       list.forEach(function (q, i) {
         hq += '<div class="an"><div class="qn"><b>問' + (i + 1) + '</b><span class="id">' + esc(q.id) + '</span><span class="ok">正解 ' + (q.a + 1) + '</span></div>' +
-          '<p class="ac">' + fmt(q.c[q.a]) + '</p><p class="ae">' + fmt(q.e) + '</p></div>';
+          '<p class="ac">' + fmt(q.c[q.a]) + '</p><p class="ae">' + fmt(q.e) + '</p>' + R.html(q) + '</div>';
       });
       hq += '</section>';
     });
@@ -152,7 +153,7 @@
     function one(t, ref) { return '<li><a class="row" href="#' + ref + '"><span class="tt">' + t + '</span><span class="dots"></span>' + pg(ref) + '</a></li>'; }
     function two(t, a, b, la, lb) { return '<li><span class="tt">' + t + '</span><span class="dots"></span><a class="pp" href="#' + a + '">' + la + ' ' + pg(a) + '</a><a class="pp" href="#' + b + '">' + lb + ' ' + pg(b) + '</a></li>'; }
     var toc = '<h1 class="pt">目次</h1><ol class="toc2">' +
-      '<li class="grp">はじめに</li>' + one('受験案内と16週間の計画', 'p-guide') +
+      '<li class="grp">はじめに</li>' + one('受験案内と、3月までの計画', 'p-guide') +
       '<li class="grp">テキスト</li>';
     for (n = 1; n <= NCH; n++) toc += one(tag(n) + '第' + n + '章　' + esc(title(n)), 'ch' + n);
     toc += '<li class="grp">問題集（' + Q.length + '問）</li>';
@@ -161,12 +162,13 @@
       toc += two('第' + c + '章　' + esc(title(c)) + '<span class="cnt">' + cnt + '問</span>', 'q' + c, 'a' + c, '問題', '解答');
     });
     toc += '<li class="grp">暗記カードと計算ドリル</li>' + one('暗記カード（' + C.length + '枚）', 'p-cards') +
-      two('計算ドリル（' + T.length + '種類×3問）', 'd-q', 'd-a', '問題', '答え') + '</ol>' +
+      two('計算ドリル（' + T.length + '種類×3問）', 'd-q', 'd-a', '問題', '答え') +
+      '<li class="grp">資料</li>' + one('もとにした資料（協会の類題と JIS の一覧）', 'p-src') + '</ol>' +
       '<div class="key use"><b>この本の使い方</b><ul>' +
       '<li>テキストの各章には、覚えるための「覚え方」と、よく出るところの「出題のツボ」を入れてあります。</li>' +
       '<li>問題集は、各章の問題のすぐ後のページに「解答と解説」があります。先に正解の一覧、その後に1問ずつの解説です。</li>' +
       '<li>暗記カードは、答えをかくして言えるかを確かめます（' + (V === 'sp' ? '問いを読んで答えを言ってから、下の答えを見る' : '右の2列を紙でかくす') + '）。</li>' +
-      '<li>計算ドリルは' + T.length + '種類を3問ずつ。関数電卓で解き、答えと解き方は最後のページで確かめます。</li>' +
+      '<li>計算ドリルは' + T.length + '種類を3問ずつ。関数電卓で解き、答えと解き方は、その後のページで確かめます。</li>' +
       '<li>採点、間をあけて出る「今日の復習」、時間を計る模擬試験は、Web 版（sanyoex8.github.io/ut1）で使えます。</li></ul></div>';
     $('#p-toc').innerHTML = toc;
 
@@ -174,7 +176,7 @@
     var refs = ['p-guide'];
     for (n = 1; n <= NCH; n++) refs.push('ch' + n);
     qchs.forEach(function (c) { refs.push('q' + c, 'a' + c); });
-    refs.push('p-cards', 'd-q', 'd-a');
+    refs.push('p-cards', 'd-q', 'd-a', 'p-src');
     var flow = flowPrep(V, PASS1);
     /* grid や flex の箱にじかに入れた字は、下付きなどの要素をはさむと別々のマスに割れる（選択肢の C₁ で起きた）。組むたびに数える */
     $$('#book *').forEach(function (e) {
@@ -189,7 +191,8 @@
     });
     window.__bookMeta = {
       v: V, refs: refs, flow: flow, ids: Q.map(function (q) { return q.id; }),
-      qa: Q.map(function (q) { return [q.id, q.c, q.e]; }),
+      qa: Q.map(function (q) { return [q.id, q.cf ? [] : q.c, q.e]; }),
+      figs: Q.filter(function (q) { return q.cf; }).length * 4, svgs: $$('.q.cf4 .cs svg.as').length, refsN: $$('.an .ref').length,
       cards: C.map(function (c) { return c.f; }),
       drill: D.map(function (x) { return x.ps.map(function (p) { return fx(p.a, p.d); }); }),
       types: T.length, size: [Z.w, Z.h], margin: Z.m
@@ -209,7 +212,7 @@
         印の頁を PDF から数えて「見出しだけ」「表の見出しの行だけ」「前置きの1行だけ」がページの下に残る所を見つけ、
         そのまとまりの頭で改ページする（__applyBreaks）。番号は毎回同じ順で付くので、直しは次の組みにも当たる */
   function flowPrep(V, PASS1) {
-    var SECSEL = '#cover,#p-toc,#p-guide,.chap,.qset,.aset,#p-cards,.dset';
+    var SECSEL = '#cover,#p-toc,#p-guide,.chap,.qset,.aset,#p-cards,.dset,#p-src';
     var SEC = $$(SECSEL);
     function secOf(e) { return SEC.indexOf(e.closest(SECSEL)); }
     function arr(x) { return Array.prototype.slice.call(x); }
@@ -253,7 +256,8 @@
     }
     list.forEach(give);
     function isH(e) { return e.matches(HS); }
-    function shortLead(e) { return !!e && e.tagName === 'P' && e.textContent.replace(/\s+/g, '').length <= 100; }
+    /* 表のすぐ下の注（※ など）は表のもの。次の図や箇条の前置きには数えない */
+    function shortLead(e) { return !!e && e.tagName === 'P' && !e.matches('.scroll + .note') && e.textContent.replace(/\s+/g, '').length <= 100; }
     function grpStart(e, lead) {
       var s = e, p, k = 0;
       if (lead && shortLead(p = s.previousElementSibling) && ids.has(p)) s = p;
@@ -282,6 +286,7 @@
         h: give(t.tHead && t.tHead.rows[0]), r1: give(b[0]), r2: give(b[1]),
         rl2: b.length >= 2 ? give(b[b.length - 2]) : null, rl: give(b[b.length - 1])});
     });
+    var notes = $$('#book .scroll + .note').map(function (e) { var b = bodyRows(e.previousElementSibling.querySelector('table')); return {n: give(e), r: give(b[b.length - 1]), t: txt(e)}; });
     /* 割ってよい物（囲み・表）で、いまは割らない物。押し出されてページの下が大きく白くなったら割る */
     var spl = [];
     list.forEach(function (e) { if (e.matches(SPL) && getComputedStyle(e).breakInside === 'avoid') spl.push([ids.get(e), secOf(e), txt(e)]); });
@@ -299,7 +304,7 @@
       void document.body.offsetHeight;
       return n;
     };
-    return {blocks: blocks, tables: tables, spl: spl, nsec: SEC.length, nb: id};
+    return {blocks: blocks, tables: tables, spl: spl, notes: notes, nsec: SEC.length, nb: id};
   }
 
   window.addEventListener('load', function () {

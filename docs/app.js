@@ -1,7 +1,7 @@
 /* UTレベル1 独学帳：テキスト・問題集・到達度の画面・間をあけた復習・記録の保存 */
 (function () {
   'use strict';
-  var Q = window.UTQ || [];
+  var Q = window.UTQ || [], UTR = window.UTR, UTF = window.UTF;
   var CH = {1: '序論', 2: '超音波の性質', 3: '音場ときずのエコー・dB', 4: '探傷装置と探触子', 5: '試験片と探傷の準備', 6: '垂直探傷', 7: '斜角探傷', 8: '記録と資格'};
   var KEY = 'ut1-study-v1';
   var S = (function () {
@@ -52,6 +52,21 @@
 
   /* 問題の図 */
   var FIG = {
+    /* 斜角探触子の断面。振動子は斜めの面、吸音材は超音波の進む前の側（左）。向きは、くさびの中の道を計算して決めた */
+    probe: function () {
+      return '<svg class="dg" viewBox="0 0 400 180" role="img" aria-label="斜角探触子の断面の図">' +
+        '<path class="st" d="M60 150H340V174H60z" opacity=".6"/>' +
+        '<path class="ln" d="M60 150H340"/>' +
+        '<text x="66" y="168">試験体</text>' +
+        '<path class="bx" style="stroke:var(--mut)" d="M268 150L268 122.5 195.5 65 130.5 150z"/>' +
+        '<path class="st" d="M195.5 65L195.5 32.5 113 32.5 113 150 130.5 150z"/>' +
+        '<path d="M252 102.4L218.7 76" stroke="var(--pri)" stroke-width="11"/>' +
+        '<path class="ln" d="M302 60L235.3 89.2M302 128H222M98 60H150" stroke-width="1.2"/>' +
+        '<text x="308" y="65">［1］</text>' +
+        '<text x="308" y="133">［2］</text>' +
+        '<text x="60" y="65">［3］</text>' +
+        '</svg>';
+    },
     scan1: function () {
       function X(mm) { return (50 + (mm - 110) * 4.125).toFixed(1); }
       function Y(p) { return (180 - p * 1.6).toFixed(1); }
@@ -155,7 +170,7 @@
   }
 
   /* 画面の切り替え */
-  var VIEWS = ['text', 'quiz', 'cards', 'drill', 'mock', 'guide', 'data'], cur = null, booted = false;
+  var VIEWS = ['text', 'quiz', 'cards', 'drill', 'mock', 'guide', 'data', 'src'], cur = null, booted = false;
   function toTop() {
     var hd = $('header'); if (!hd) return;
     var y = hd.getBoundingClientRect().bottom + window.pageYOffset;
@@ -219,8 +234,8 @@
     var q = qz.list[qz.i]; qz.ord = order(); qz.answered = false;
     var h = '<div class="card"><div class="qh"><span>' + (q.p === 'G' ? '一般' : '専門') + '・第' + q.ch + '章・' + q.id + '</span><span class="stat">' + (qz.i + 1) + ' / ' + qz.list.length + '　正解 ' + qz.ok + '</span></div>';
     h += '<div class="qt">' + fmt(q.q) + '</div>';
-    if (q.fig && FIG[q.fig]) h += '<figure>' + FIG[q.fig]() + '</figure>';
-    h += '<div class="chs">' + qz.ord.map(function (k, j) { return '<button type="button" class="ch" data-k="' + k + '"><span class="k">' + (j + 1) + '</span><span>' + fmt(q.c[k]) + '</span></button>'; }).join('') + '</div><div id="qex"></div></div>';
+    h += UTF.stem(q, FIG);
+    h += '<div class="chs' + (q.cf ? ' fig4' : '') + '">' + qz.ord.map(function (k, j) { return '<button type="button" class="ch" data-k="' + k + '"><span class="k">' + (j + 1) + '</span>' + UTF.choice(q, k, fmt) + '</button>'; }).join('') + '</div><div id="qex"></div></div>';
     $('#quiz').innerHTML = h;
     var card = $('#quiz .card');
     if (card && card.offsetParent && card.getBoundingClientRect().top < 60) window.scrollTo(0, card.getBoundingClientRect().top + window.pageYOffset - 70);
@@ -238,7 +253,7 @@
     });
     var last = qz.i >= qz.list.length - 1;
     var nx = ok ? '次にこの問題が「今日の復習」に出るのは ' + after(INT[h.b]) + '（' + md(h.due) + '）。' : '明日の「今日の復習」にもう一度出ます。';
-    $('#qex').innerHTML = '<div class="ex" role="status"><b class="' + (ok ? '' : 'ng') + '">' + (ok ? '正解' : '不正解（正解は ' + (qz.ord.indexOf(q.a) + 1) + '）') + '</b>　' + fmt(q.e) + '<p class="note nx">' + nx + '</p></div>' +
+    $('#qex').innerHTML = '<div class="ex" role="status"><b class="' + (ok ? '' : 'ng') + '">' + (ok ? '正解' : '不正解（正解は ' + (qz.ord.indexOf(q.a) + 1) + '）') + '</b>　' + fmt(q.e) + UTR.html(q) + '<p class="note nx">' + nx + '</p></div>' +
       '<div class="nav2"><button class="btn" type="button" data-act="next">' + (last ? '結果を見る' : '次の問題') + '</button>' +
       '<button class="btn g" type="button" data-act="text" data-ch="' + q.ch + '">テキストの第' + q.ch + '章を読む</button></div>';
     var nb = $('#qex [data-act=next]'); if (nb) nb.focus({preventScroll: true});

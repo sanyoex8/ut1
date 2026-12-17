@@ -45,7 +45,8 @@ window.addEventListener('load', function () {
     for (var i = 0; i < f.length; i++) {
       try {
         var e = f[i].contentWindow.document.documentElement, w = e.scrollWidth, v = e.clientWidth;
-        res.push((w <= v ? 'PASS ' : 'FAIL ') + '%dpxで横にはみ出さない ' + names[i] + ' :: ' + w + ' / ' + v);
+        var cut = Array.prototype.filter.call(f[i].contentWindow.document.querySelectorAll('.scroll,.f,table'), function (t) { return t.offsetParent && t.scrollWidth > t.clientWidth + 1; });
+        res.push((w <= v && !cut.length ? 'PASS ' : 'FAIL ') + '%dpxで横にはみ出さない ' + names[i] + ' :: ' + w + ' / ' + v + (cut.length ? '・枠の中ではみ出す表や式 ' + cut.length + '（' + cut.map(function (t) { return t.textContent.trim().slice(0, 14) + ' ' + t.scrollWidth + '/' + t.clientWidth; }).join('、') + '）' : ''));
       } catch (e) { res.push('FAIL 読めない ' + names[i] + ' :: ' + e.message); }
     }
     var pre = document.createElement('pre'); pre.textContent = '@@BEGIN\\n' + res.join('\\n') + '\\n@@END'; document.body.appendChild(pre);
@@ -55,8 +56,8 @@ window.addEventListener('load', function () {
     return '<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#888">' + fr + js + '</body></html>'
 
 
-(site / '_mobile_shot.html').write_text(frames_page(['#data', '#quiz', '#text/2'], [1700, 1700, 1700], False), encoding='utf-8')
-views = ['#text/2', '#cards', '#quiz', '#guide', '#drill', '#mock', '#text/7', '#data']
+(site / '_mobile_shot.html').write_text(frames_page(['#src', '#quiz', '#text/6'], [1700, 1700, 1700], False), encoding='utf-8')
+views = ['#text/%d' % i for i in range(1, 10)] + ['#cards', '#quiz', '#guide', '#drill', '#mock', '#data', '#src']
 (site / '_mobile_check.html').write_text(frames_page(views, [1400] * len(views), True), encoding='utf-8')
 
 
@@ -110,7 +111,7 @@ for title, page, prof, budget in [('自己テスト', '_test.html', 'prof_test',
     print(res)
     results.append(res)
 
-# 写真（記録を移す・問題集・本文の第2章）
+# 写真（もとにした資料・問題集・本文の第6章）
 png = work / ('mobile_%d.png' % W)
 if png.exists():
     png.unlink()

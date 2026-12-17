@@ -30,7 +30,8 @@
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 img{max-width:100%}[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow-x:clip}
+@font-face{font-family:"minus";src:local("Arial");unicode-range:U+2212}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "minus","BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:"Zen Kaku Gothic New","BIZ UDPGothic",sans-serif;line-height:1.2;letter-spacing:-.01em;margin:0}
 h1{font-size:clamp(30px,4.4vw,46px);font-weight:900}
@@ -76,7 +77,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 figure{margin:16px 0}
 figure svg{display:block;width:100%;max-width:580px;height:auto}
 figcaption{font-size:14px;color:var(--mut);margin-top:4px}
-.dg text{font-size:13px;fill:var(--ink);font-family:"BIZ UDPGothic",sans-serif}
+.dg text{font-size:13px;fill:var(--ink);font-family:"minus","BIZ UDPGothic",sans-serif}
 .dg .mut{fill:var(--mut)}.dg .ln{stroke:var(--ink);fill:none;stroke-width:1.5}.dg .pr{stroke:var(--pri);fill:none;stroke-width:2.5}.dg .fl{stroke:var(--flaw);fill:none;stroke-width:2.5}.dg .bx{fill:var(--pan);stroke:var(--line)}.dg .st{fill:light-dark(#cfd8d3,#2c3a33);stroke:var(--mut)}
 .nav2{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:9px;font-weight:700;background:var(--pri);color:var(--on);text-align:center}
@@ -96,6 +97,13 @@ select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);b
 .ex{margin-top:14px;padding:12px 14px;border-radius:9px;background:var(--pan)}
 .ex b{color:var(--pri)}.ex b.ng{color:var(--flaw)}
 .stat{font-variant-numeric:tabular-nums}
+.ref{font-size:13px;line-height:1.6;color:var(--mut);margin:10px 0 0}.ref a{color:inherit}.ref a:hover{color:var(--pri)}
+.as{display:block;width:100%;max-width:240px;height:auto;overflow:visible}
+.as text{font-size:11px;fill:var(--mut);font-family:"BIZ UDPGothic",sans-serif}
+.as .bx{fill:var(--bg);stroke:var(--mut);stroke-width:.8}.as .gd{stroke:var(--line);stroke-width:.7;fill:none}.as .tk{stroke:var(--mut);stroke-width:.6;fill:none}.as .ec{stroke:var(--pri);stroke-width:1.9;fill:none;stroke-linejoin:round}
+figure.one .as{max-width:340px}figure.one .as text{font-size:7.5px}
+.cf{display:block}
+.fig4{grid-template-columns:repeat(2,minmax(0,1fr))}.fig4 .cf .as{margin:0 auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin:12px 0}
 .grid button{all:unset;cursor:pointer;text-align:center;font-size:13px;padding:6px 0;border-radius:6px;border:1px solid var(--line);font-variant-numeric:tabular-nums}
 .grid button.a{background:var(--pri2);border-color:var(--pri)}.grid button.cur{outline:2px solid var(--ink)}.grid button.x{background:var(--flaw2);border-color:var(--flaw)}
@@ -157,7 +165,7 @@ input.ans{width:9em}
 .nx{margin:8px 0 0}
 @media(max-width:959px){.toc ol{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}.toc li{flex:0 0 auto}.toc button{width:auto;border:1px solid var(--line);white-space:nowrap}}
 .f span{display:inline-block}
-@media(max-width:600px){.f{white-space:normal}table{font-size:13px}th,td{padding:6px 4px}.plan li{grid-template-columns:1fr;gap:2px}.tabs a{padding:11px 7px;font-size:14px}.tl{display:none}.ts{display:inline}.kl thead{display:none}.kl tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.kl td{display:block;border:0;padding:2px 0}.kl td:first-child{width:auto}.kl td::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mut)}.kl td.r{text-align:left}.kl td.nm{display:none}.fcq{margin:18px 0 16px}}
+@media(max-width:600px){.fig4 .ch{grid-template-columns:minmax(0,1fr);gap:2px;padding:8px 8px 10px}.fig4 .as text{font-size:14px}.f{white-space:normal}table{font-size:13px}th,td{padding:6px 4px}.plan li{grid-template-columns:1fr;gap:2px}.tabs a{padding:11px 7px;font-size:14px}.tl{display:none}.ts{display:inline}.kl thead{display:none}.kl tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.kl td{display:block;border:0;padding:2px 0}.kl td:first-child{width:auto}.kl td::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mut)}.kl td.r{text-align:left}.kl td.nm{display:none}.fcq{margin:18px 0 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical;font-family:ui-monospace,Consolas,monospace;word-break:break-all;margin:4px 0 6px}
 .xfer .card{max-width:none}.xfer h3{margin-top:0}.xfer .bar{margin:10px 0 8px}
@@ -229,9 +237,9 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <tr><td>JIS G 0801:2023</td><td>圧力容器用鋼板の超音波探傷検査方法（板材の垂直探傷・きずの分類）</td></tr>
 <tr><td>JIS G 0587:2007</td><td>炭素鋼鍛鋼品及び低合金鋼鍛鋼品の超音波探傷試験方法（鍛鋼品の垂直探傷）</td></tr>
 </table></div>
-<p class="note">「:」の後ろは版の年。協会が2026年6月現在で示しているレベル1の規格です。Z 2305 は2024年版も出ていますが、いまの試験は2013年版に基づいています。</p>
+<p class="note">「:」の後ろは版の年。Z 2305 のほかは、協会が2026年6月現在で、レベル1の参考の規格として示している物です。Z 2305 は、協会の一覧ではレベル3の範囲ですが、「技術者の資格」はレベル1の訓練の内容（シラバス）に入っています。2024年版も出ていますが、いまの試験は2013年版に基づいています。</p>
 <div class="mem"><b>覚え方</b>Z 23□□ は非破壊試験に共通の規格：<b>00</b>＝ことば（用語）、<b>05</b>＝人（資格）、<b>44</b>＝共通のやり方、<b>45</b>＝試験片（STB）、<b>55</b>＝厚さ。Z 3000番台は溶接（Z 3060＝溶接部の UT）、G は鉄鋼（G <b>0801</b>＝鋼板、G <b>0587</b>＝鍛鋼品）。</div>
-<div class="hot"><b>出題のツボ</b>　レベル1の役割（指示書に従う・解釈の責任はない）と、規格の番号と中身の組合せ。資格は5年ごとに更新、10年目の前に再認証。</div>
+<div class="hot"><b>出題のツボ</b>　レベル1の役割（指示書に従う・解釈の責任はない）と、規格の番号と中身の組合せ。資格の有効期間は5年で、5年目に更新、10年目の期限の前に再認証試験。</div>
 <div class="nav2"><button class="btn" data-quiz="1">第1章の問題を解く</button><button class="btn g" data-cards="1">第1章の暗記カード</button><button class="btn g" data-next="2">次の章へ</button></div>
 </article>
 
@@ -255,17 +263,17 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <h3>波の種類</h3>
 <figure><svg class="dg" viewBox="0 0 400 236" role="img" aria-label="縦波・横波・表面波の粒子の動き">
 <text x="0" y="50">縦波</text>
-<g class="ln" stroke-width="1.5"><path d="M74 30v34M78 30v34M82 30v34M86 30v34M98 30v34M110 30v34M122 30v34M134 30v34M138 30v34M142 30v34M146 30v34M158 30v34M170 30v34M182 30v34M194 30v34M198 30v34M202 30v34M206 30v34M218 30v34M230 30v34M242 30v34M254 30v34M258 30v34M262 30v34M266 30v34M278 30v34M290 30v34M302 30v34M314 30v34M318 30v34M322 30v34M326 30v34"/></g>
+<g class="ln" stroke-width="1.5"><path d="M70 30v34M81.7 30v34M92.6 30v34M102.2 30v34M110 30v34M115.9 30v34M120.1 30v34M123 30v34M125.3 30v34M127.7 30v34M130.9 30v34M135.6 30v34M142 30v34M150.4 30v34M160.4 30v34M171.6 30v34M183.4 30v34M194.9 30v34M205.5 30v34M214.6 30v34M221.9 30v34M227.3 30v34M231.1 30v34M233.7 30v34M236 30v34M238.5 30v34M242.1 30v34M247.2 30v34M254.2 30v34M263.1 30v34M273.5 30v34M285 30v34M296.7 30v34M308.1 30v34M318.3 30v34M326.9 30v34M333.6 30v34M338.5 30v34"/></g>
 <path class="pr" d="M345 47h40M378 41l7 6-7 6"/><text x="344" y="30" class="mut">進む向き</text>
 <path class="fl" d="M112 76h24M118 71l-6 5 6 5M130 71l6 5-6 5"/><text x="144" y="81" class="mut">粒子は進む向きと同じ方向に振動</text>
 <text x="0" y="126">横波</text>
-<path class="ln" d="M70 122q22-30 44 0t44 0 44 0 44 0 44 0 44 0"/>
-<path class="fl" d="M224 102v40M219 108l5-6 5 6M219 136l5 6 5-6"/><text x="236" y="152" class="mut">粒子は進む向きと</text><text x="236" y="168" class="mut">直角に振動（固体だけ）</text>
+<path class="ln" d="M70 122q15-30 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0"/>
+<path class="fl" d="M235 102v40M230 108l5-6 5 6M230 136l5 6 5-6"/><text x="247" y="152" class="mut">粒子は進む向きと</text><text x="247" y="168" class="mut">直角に振動（固体だけ）</text>
 <text x="0" y="196">表面波</text>
 <path class="ln" d="M70 178h300"/><path class="st" d="M70 178h300v52H70z" opacity=".5"/>
-<g class="fl" stroke-width="1.6"><ellipse cx="110" cy="190" rx="11" ry="7"/><ellipse cx="170" cy="190" rx="11" ry="7"/><ellipse cx="230" cy="190" rx="11" ry="7"/><ellipse cx="110" cy="211" rx="5" ry="3"/><ellipse cx="170" cy="211" rx="5" ry="3"/><ellipse cx="230" cy="211" rx="5" ry="3"/></g>
+<g class="fl" stroke-width="1.6"><ellipse cx="110" cy="190" rx="7" ry="11"/><ellipse cx="170" cy="190" rx="7" ry="11"/><ellipse cx="230" cy="190" rx="7" ry="11"/><ellipse cx="110" cy="212" rx="3" ry="5"/><ellipse cx="170" cy="212" rx="3" ry="5"/><ellipse cx="230" cy="212" rx="3" ry="5"/></g>
 <text x="262" y="200" class="mut">表面を伝わり</text><text x="262" y="218" class="mut">深さ約1波長まで</text>
-</svg><figcaption>縦波・横波・表面波の粒子の動き</figcaption></figure>
+</svg><figcaption>縦波・横波・表面波の粒子の動き。同じ周波数なら、鋼の縦波の波長は、横波の約1.8倍（5900÷3230）</figcaption></figure>
 <div class="scroll"><table>
 <tr><th>波</th><th>粒子の振動</th><th>伝わる所</th><th>使い方</th></tr>
 <tr><td><b>縦波</b>（疎密波）</td><td>進む向きと同じ</td><td>固体・液体・気体</td><td>垂直探傷</td></tr>
@@ -294,12 +302,17 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <div class="scroll"><table>
 <tr><th>物質</th><th class="r">縦波 m/s</th><th class="r">横波 m/s</th></tr>
 <tr><td>鋼</td><td class="r"><b>5900</b></td><td class="r"><b>3230</b></td></tr>
-<tr><td>アルミニウム</td><td class="r">約6300</td><td class="r">約3100</td></tr>
+<tr><td>アルミニウム</td><td class="r">約6300</td><td class="r">約3130</td></tr>
 <tr><td>アクリル樹脂（斜角探触子のくさび）</td><td class="r">2730</td><td class="r">1430</td></tr>
 <tr><td>グリセリン</td><td class="r">約1920</td><td class="r">－</td></tr>
 <tr><td>水</td><td class="r">約1480</td><td class="r">－</td></tr>
 <tr><td>空気</td><td class="r">約340</td><td class="r">－</td></tr>
 </table></div>
+<ul>
+<li><b>速さ</b>：ふつうは、気体より液体、液体より固体の方が速い。空気・水・鋼なら、<b>空気 → 水 → 鋼</b>の順に速くなる。アルミニウムの縦波は、鋼より少し速い。</li>
+<li><b>温度</b>：多くの金属とプラスチックは、温度が高いほど音速が<b>遅く</b>なる。1 ℃ につき、鋼の縦波は約0.8 m/s、アクリル樹脂は約2.5 m/s。くさび（アクリル）の方が大きく変わる。</li>
+<li><b>往復の時間</b>：パルス反射法では「<b>2 × 厚さ ÷ 音速</b>」。例：鋼 59 mm なら 2×59÷5.9＝<b>20 μs</b>（mm を km/s で割ると μs）。</li>
+</ul>
 <div class="mem"><b>覚え方</b>計算で使う音速は4つだけ：<b>鋼の縦波 5900・鋼の横波 3230・アクリル 2730・水 1480</b>。鋼の横波は縦波の約0.55倍（半分より少し上）。くさびのアクリル 2730 と鋼の横波 3230 は、末尾が同じ「30」で500ちがい。</div>
 <h3>周波数と波長</h3>
 <div class="f">λ ＝ C ／ f　　（波長 ＝ 音速 ÷ 周波数）</div>
@@ -316,15 +329,27 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <div class="f"><span>r ＝ (Z<sub>2</sub>－Z<sub>1</sub>)／(Z<sub>2</sub>＋Z<sub>1</sub>)</span>　　<span>t ＝ 2Z<sub>2</sub>／(Z<sub>1</sub>＋Z<sub>2</sub>)</span></div>
 <div class="scroll"><table>
 <tr><th>物質</th><th class="r">Z（×10<sup>6</sup> kg/(m<sup>2</sup>·s)）</th></tr>
-<tr><td>鋼</td><td class="r">約46</td></tr>
+<tr><td>鋼</td><td class="r">約45.4</td></tr>
+<tr><td>アルミニウム</td><td class="r">約17</td></tr>
 <tr><td>アクリル樹脂</td><td class="r">約3.2</td></tr>
+<tr><td>グリセリン</td><td class="r">約2.4</td></tr>
 <tr><td>水</td><td class="r">約1.5</td></tr>
 <tr><td>空気</td><td class="r">約0.0004</td></tr>
 </table></div>
 <ul>
 <li><b>鋼と空気</b>：ほぼ100 %反射。だから探触子と試験面の間に<b>接触媒質</b>を入れて空気を追い出す。空気を含む割れが強く反射するのも同じ理由。</li>
-<li><b>鋼から水</b>：音圧反射率は約94 %（符号はマイナス＝位相が反転）。エネルギーで見ると約88 %。</li>
+<li><b>鋼から水</b>：音圧反射率は約94 %（符号はマイナス＝位相が反転）。エネルギーで見ると約88 %。残りは水へ通り抜ける。</li>
+<li><b>アルミニウム</b>は、音速は鋼より少し速いが、密度が約3分の1なので、Z は鋼より小さい。</li>
 </ul>
+<h3>境界を通り抜けると、変わるもの・変わらないもの</h3>
+<div class="scroll"><table>
+<tr><th></th><th>通り抜けた波</th><th>まっすぐはね返った波</th></tr>
+<tr><td>周波数</td><td><b>変わらない</b></td><td>変わらない</td></tr>
+<tr><td>音速</td><td>入った先の材料の音速に変わる</td><td>変わらない（同じ材料の中へ戻る）</td></tr>
+<tr><td>波長（C／f）</td><td>音速と同じ割合で変わる</td><td>変わらない</td></tr>
+</table></div>
+<p>例：水（1480 m/s）から鋼（5900 m/s）へ入ると、周波数はそのままで、波長は約<b>4倍に長く</b>なる。</p>
+<div class="mem"><b>覚え方</b><b>周波数は「出す側」が決め、音速は「通る物」が決める</b>。波長は、その2つの割り算で決まる。</div>
 <div class="mem"><b>覚え方</b>Z の差が大きいほど、はね返る。鋼と空気は差がとても大きいので、ほぼ全部はね返る → 接触媒質で空気を追い出す。</div>
 <h3>斜めに入射したとき：屈折・モード変換・臨界角</h3>
 <figure><svg class="dg" viewBox="0 0 400 262" role="img" aria-label="くさびから鋼への屈折">
@@ -350,16 +375,16 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <tr><td>くさびの入射角（計算値）</td><td class="r">36.7°</td><td class="r">47.1°</td><td class="r">52.6°</td></tr>
 </table></div>
 <h3>連続波とパルス波</h3>
-<p>パルス反射法では、ごく短い時間だけ振動する<b>パルス波</b>を使います。パルスが短いほど、近接したエコーを分けやすく不感帯も小さくなります。1秒間にパルスを送る回数（繰返し周波数）と、パルスの中の超音波の周波数（試験周波数）は別物です。</p>
+<p>パルス反射法では、ごく短い時間だけ振動する<b>パルス波</b>を使います。パルスが短いほど、近接したエコーを分けやすく不感帯も小さくなります。1秒間にパルスを送る回数（<b>繰返し周波数</b>）と、パルスの中の超音波の周波数（<b>試験周波数</b>）は別物です。繰返し周波数を変えても、波長も、きずエコーの高さも変わりません。</p>
 <p>1〜2回の振動で終わる、ごく短いパルスを出す探触子を<b>広帯域探触子</b>といいます。分解能が良く、薄い物・表面近くのきず・厚さ測定に向きます。</p>
-<div class="hot"><b>出題のツボ</b>　縦波・横波の振動方向と伝わる所／音速は材料と波の種類で決まる／波長の計算（単位をそろえる）／スネルの法則の計算（くさびは縦波2730、鋼は横波3230を使う）／臨界角の意味／<b>薄板の探傷には板波</b>／周期＝1÷周波数。</div>
+<div class="hot"><b>出題のツボ</b>　縦波・横波の振動方向と伝わる所／音速は材料と波の種類で決まる／波長の計算（単位をそろえる）／スネルの法則の計算（くさびは縦波2730、鋼は横波3230を使う）／臨界角の意味／<b>薄板の探傷には板波</b>／周期＝1÷周波数／境界で周波数は変わらず波長が変わる／温度が上がると音速は遅い／往復の時間＝2×厚さ÷音速。</div>
 <div class="nav2"><button class="btn" data-quiz="2">第2章の問題を解く</button><button class="btn g" data-cards="2">第2章の暗記カード</button><button class="btn g" data-next="3">次の章へ</button></div>
 </article>
 <article class="chap" id="ch3" data-title="音場ときずのエコー・dB" hidden>
 <span class="tag">一般</span>
 <h2>第3章　音場ときずのエコー・dB</h2>
 <h3>振動子：圧電効果</h3>
-<p>探触子の中の<b>振動子</b>は、圧電効果で電気信号を振動に、振動を電気信号に変えます。1個で送信も受信もできます。振動子は<b>薄いほど周波数が高く</b>なります。材料はジルコン酸チタン酸鉛系の圧電磁器（PZT、表示記号Z）が主流で、水晶（Q）もあります。</p>
+<p>探触子の中の<b>振動子</b>は、圧電効果で電気信号を振動に、振動を電気信号に変えます。1個で送信も受信もできます。振動子は<b>薄いほど周波数が高く</b>なります。材料はジルコンチタン酸鉛系の圧電磁器（PZT、表示記号Z）が主流で、水晶（Q）もあります。</p>
 <h3>近距離音場と遠距離音場</h3>
 <figure><svg class="dg" viewBox="0 0 400 176" role="img" aria-label="近距離音場と遠距離音場">
 <rect class="st" x="8" y="52" width="24" height="68"/><text x="2" y="44" class="mut">探触子</text>
@@ -370,8 +395,8 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <text x="40" y="20" class="mut">近距離音場：音圧が複雑</text><text x="186" y="20" class="mut">遠距離音場：一定の角度で広がる</text>
 </svg><figcaption>振動子の直前は干渉で音圧が入り組む（近距離音場）。その先は指向角φ₀で広がる</figcaption></figure>
 <div class="f"><span>近距離音場限界距離</span>　<span>x<sub>0</sub> ＝ D<sup>2</sup> ／ 4λ</span>　　<span>（D：振動子の直径）</span></div>
-<div class="f"><span>指向角（円形振動子）</span>　<span>sin φ<sub>0</sub> ＝ 1.22 λ ／ D</span></div>
-<p>近距離音場では音圧が山と谷に入り組むので、エコー高さできずの大きさを比べるのに向きません。</p>
+<div class="f"><span>指向角（円形振動子）</span>　<span>sin φ<sub>0</sub> ＝ 1.22 λ ／ D</span>　　<span>（度で表すと φ<sub>0</sub> ≒ 70 λ ／ D）</span></div>
+<p>指向角が小さい＝ビームが広がらずに細く進むことを、「<b>指向性が強い（鋭い）</b>」と言います。近距離音場では音圧が山と谷に入り組むので、エコー高さできずの大きさを比べるのに向きません。</p>
 <div class="scroll"><table>
 <tr><th>鋼の縦波</th><th class="r">x₀</th><th class="r">φ₀</th></tr>
 <tr><td>5 MHz・直径20 mm（5Z20N）</td><td class="r">84.7 mm</td><td class="r">4.1°</td></tr>
@@ -414,6 +439,7 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <tr><td>大きな平らな底面</td><td><b>約 −6 dB</b>（距離に反比例）</td></tr>
 <tr><td>ビームより小さい円板状のきず（平底穴）</td><td><b>約 −12 dB</b>（距離の2乗に反比例）</td></tr>
 </table></div>
+<p>この決まりがよく合うのは、近距離音場限界距離 x₀ の<b>約4倍より遠い所</b>です。x₀ に近い所では、下がり方がこれより小さくなります。試験で「遠距離音場では」とあれば、この決まりで答えます。</p>
 <div class="mem"><b>覚え方</b>底面は鏡のようにはね返すので、広がるのは1回分 → 距離2倍で −6 dB。小さいきずは、行きで広がり、はね返ってまた広がる2回分 → 距離2倍で −12 dB。</div>
 <h3>距離振幅特性と DGS線図</h3>
 <p>距離とエコー高さの関係を<b>距離振幅特性</b>といいます。底面と、いろいろな直径の円板状のきずの距離振幅特性を1枚にまとめた図が <b>DGS線図</b>です。</p>
@@ -424,7 +450,7 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <text x="314" y="88.1">底面</text><text x="314" y="164.5" class="red">φ4 のきず</text><text x="314" y="200.7" class="red">φ2 のきず</text>
 <text x="172" y="44" class="mut">2倍で −6 dB</text><text x="196" y="98" class="mut">2倍で −12 dB</text>
 <g class="mut" text-anchor="end"><text x="44" y="52">0</text><text x="44" y="88">−12</text><text x="44" y="124">−24</text><text x="44" y="160">−36</text><text x="44" y="196">−48</text></g><g class="mut" text-anchor="middle"><text x="50" y="220">50</text><text x="136" y="220">100</text><text x="222" y="220">200</text><text x="308" y="220">400</text><text x="179" y="236">距離（mm・1目盛で2倍）</text></g>
-</svg><figcaption>5 MHz・直径10 mm・鋼の計算例（距離100 mm の底面を 0 dB とした）。底面の線はゆるく、きずの線は急に下がる</figcaption></figure>
+</svg><figcaption>5 MHz・直径10 mm・鋼で、上の表の決まりで計算した例（距離100 mm の底面を 0 dB とした）。底面の線はゆるく、きずの線は急に下がる</figcaption></figure>
 <ul>
 <li>同じ大きさのきずでも、<b>遠いほどエコーは低い</b>。だから、高さだけで大きさを決めない。</li>
 <li>きずの距離と、底面エコーとの差（dB）が分かれば、同じ高さになる円板の直径が読める。これを<b>等価きず直径</b>という。</li>
@@ -436,6 +462,7 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <li>小さい円板状のきずでは、エコー高さは<b>きずの面積に比例</b>。面積2倍で＋6 dB、直径2倍（面積4倍）で＋12 dB。</li>
 <li>面状のきずは、面に<b>垂直に当たると最大</b>。傾くと反射波がそれて低くなる。</li>
 <li>球状のきず（ブローホールなど）は四方に散らすので、同じ大きさの面状きずより低い。</li>
+<li>エコー高さを<b>変えるもの</b>：きずの大きさ・傾き・中身、きずまでの距離、試験周波数、探傷面の状態。<b>変えないもの</b>：パルスの繰返し周波数。</li>
 </ul>
 <h3>デシベル（dB）</h3>
 <div class="f">dB ＝ 20 log<sub>10</sub>（H<sub>1</sub> ／ H<sub>2</sub>）</div>
@@ -445,11 +472,13 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 </table></div>
 <ul>
 <li>ゲインを6 dB下げる → 80 %のエコーは40 %に。</li>
+<li>ゲインを3 dB下げる → 約<b>0.71倍</b>。80 %のエコーは約57 %に（3 %下がるのではない）。</li>
+<li>50 %と75 %の差 → 20 log(75／50)≒<b>3.5 dB</b>（1.5倍）。%の引き算は dB ではない。</li>
 <li>きず40 %・底面90 % → 20 log(40／90) ＝ <b>−7.0 dB</b>（分子が小さいとマイナス）。</li>
 <li>関数電卓では「log」キー（常用対数）を使う。「ln」は自然対数なので使わない。</li>
 </ul>
 <div class="mem"><b>覚え方</b>覚えるのは「2倍で6、10倍で20」だけ。掛け算は dB の足し算：×4＝6＋6＝<b>12</b>、×20＝6＋20＝<b>26</b>、×1/2＝<b>−6</b>、×1/10＝<b>−20</b>。</div>
-<div class="hot"><b>出題のツボ</b>　x₀の式と「直径が大きい・周波数が高いほど長い」／指向角の傾向／周波数の選び方（粗い・長い・減衰→低く）／dBの計算とゲインを変えたときの高さ／底面−6 dB・小さいきず−12 dB／<b>x₀＝最後の山</b>／DGS線図は小さいきずの大きさを読む図。</div>
+<div class="hot"><b>出題のツボ</b>　x₀の式と「直径が大きい・周波数が高いほど長い」／指向角の傾向／周波数の選び方（粗い・長い・減衰→低く）／dBの計算とゲインを変えたときの高さ／底面−6 dB・小さいきず−12 dB／<b>x₀＝最後の山</b>／DGS線図は小さいきずの大きさを読む図／指向性が強い＝広がりが小さい／−3 dB は約0.71倍。</div>
 <div class="nav2"><button class="btn" data-quiz="3">第3章の問題を解く</button><button class="btn g" data-cards="3">第3章の暗記カード</button><button class="btn g" data-next="4">次の章へ</button></div>
 </article>
 
@@ -461,10 +490,10 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <figure><svg class="dg" viewBox="0 0 400 200" role="img" aria-label="Aスコープ表示">
 <rect class="bx" x="36" y="10" width="350" height="150"/>
 <g stroke="var(--line)"><path d="M71 10v150M106 10v150M141 10v150M176 10v150M211 10v150M246 10v150M281 10v150M316 10v150M351 10v150M36 40h350M36 70h350M36 100h350M36 130h350"/></g>
-<path class="pr" d="M36 160h6l3-148 4 148h112l3-62 3 62h127l3-128 3 128h30"/>
+<path class="pr" d="M36 160h6l3-148 4 148h112l3-62 3 62h127l3-128 3 128h86"/>
 <text x="48" y="28">T</text><text x="172" y="92" class="red">F</text><text x="304" y="26">B₁</text>
 <text x="2" y="16" class="mut">100</text><text x="14" y="164" class="mut">0</text>
-<text x="36" y="178" class="mut">横軸：ビーム路程（時間）→　10目盛</text><text x="36" y="195" class="mut">縦軸：エコー高さ（%）</text>
+<text x="36" y="178" class="mut">横軸：ビーム路程（時間）・全幅で50目盛</text><text x="36" y="195" class="mut">縦軸：エコー高さ（%）／線は、横5目盛・縦20 %ごと</text>
 </svg><figcaption>T＝送信パルス、F＝きずエコー、B＝底面エコー</figcaption></figure>
 <div class="scroll"><table class="kv">
 <tr><th>記号</th><th>エコーの名前（JIS Z 2344）</th></tr>
@@ -478,51 +507,66 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <div class="scroll"><table class="kv">
 <tr><th>つまみ・機能</th><th>はたらき</th></tr>
 <tr><td>ゲイン（dB）</td><td>増幅度。＋6 dBでエコー高さ2倍。時間軸は変わらない</td></tr>
-<tr><td>測定範囲</td><td>横軸の全幅に当たるビーム路程。125 mm・50目盛なら1目盛＝2.5 mm</td></tr>
-<tr><td>音速・0点</td><td>時間を距離に直す設定。0点は探触子内の遅れなどの補正</td></tr>
+<tr><td>測定範囲・音速</td><td>横軸の全幅に当たるビーム路程を決める。125 mm・50目盛なら1目盛＝2.5 mm。変えると、エコーの<b>間隔</b>が広がる・縮む</td></tr>
+<tr><td>0点（パルス位置）</td><td>探触子の中の遅れなどの補正。変えると、全部のエコーが間隔はそのままで<b>平行に動く</b></td></tr>
 <tr><td>ゲート</td><td>指定した範囲のエコーの高さと路程を読む。幅を広げすぎると別のエコーを拾う</td></tr>
 <tr><td>リジェクション</td><td>小さい信号を切り捨てる。増幅直線性が損なわれるので使わない（0又は断）</td></tr>
 </table></div>
+<div class="mem"><b>覚え方</b>動かすと何が変わるかで覚える：<b>ゲインは高さ、0点は全体の位置、測定範囲（音速）は間隔</b>。</div>
 <h3>探傷器の性能</h3>
 <div class="scroll"><table>
 <tr><th>性能</th><th>意味</th><th>悪いと</th></tr>
 <tr><td><b>増幅直線性</b>（縦軸）</td><td>入力の大きさとエコー高さの比例</td><td>エコー高さによる評価を誤る</td></tr>
 <tr><td><b>時間軸直線性</b>（横軸）</td><td>時間（距離）目盛の正確さ</td><td>きずの位置を誤る</td></tr>
-<tr><td>遠距離分解能</td><td>遠くで距離の近い2つの反射源を分ける</td><td rowspan="3">近くのエコーがくっついて見える</td></tr>
-<tr><td>近距離分解能</td><td>探触子の近くで送信パルス・表面エコーときずを分ける</td></tr>
-<tr><td>方位分解能</td><td>同じ距離に横に並んだ2つを分ける</td></tr>
+<tr><td>遠距離分解能</td><td>探傷面から離れた所の、<b>深さの少し違う2つ</b>を、時間軸の上で分ける（底面のすぐ手前のきずと底面エコーなど）</td><td rowspan="3">2つのエコーがくっついて見える</td></tr>
+<tr><td>近距離分解能</td><td><b>探傷面のすぐ近く</b>のきずを、送信パルスや表面エコーと分ける</td></tr>
+<tr><td>方位分解能</td><td>探傷面から同じ距離に、<b>横に並んだ2つ</b>を分ける</td></tr>
 </table></div>
 <div class="mem"><b>覚え方</b>Aスコープは「横＝時間（距離）、縦＝高さ」。増幅直線性は<b>縦</b>（増える高さ）、時間軸直線性は<b>横</b>（時は横に流れる）。縦が悪いと大きさを、横が悪いと位置を読み誤る。</div>
 <p><b>不感帯</b>：探触子のすぐ近くで、送信パルスの幅のためにきずエコーを見分けられない範囲。周波数を高くしパルスを短くするか、二振動子探触子を使うと小さくなります。</p>
 <h3>探触子の種類と構造</h3>
-<figure><svg class="dg" viewBox="0 0 400 196" role="img" aria-label="垂直・斜角・二振動子探触子の構造">
-<rect class="bx" x="14" y="40" width="80" height="100"/><rect class="st" x="22" y="56" width="64" height="62"/><rect x="22" y="118" width="64" height="9" fill="var(--flaw)"/><rect class="pr" x="14" y="128" width="80" height="12" stroke-width="1.5"/>
-<text x="20" y="34">垂直探触子</text><text x="28" y="92" class="mut">ダンパ</text><text x="6" y="160">振動子（赤）</text><text x="6" y="178">前面板</text>
-<path class="bx" d="M140 140h108v-36l-60-64h-48z"/><path d="M168 86l38 38" stroke="var(--flaw)" stroke-width="9"/><path class="st" d="M226 104l22 0 0 36-22 0z"/>
-<text x="148" y="34">斜角探触子</text><text x="138" y="160">くさび（アクリル）</text><text x="206" y="178">吸音材</text><text x="158" y="76" class="mut">振動子</text>
-<rect class="bx" x="290" y="40" width="100" height="100"/><path d="M300 118l36 8" stroke="var(--flaw)" stroke-width="8"/><path d="M380 118l-36 8" stroke="var(--flaw)" stroke-width="8"/><path class="ln" d="M340 46v94" stroke-width="3"/>
-<text x="290" y="34">二振動子</text><text x="292" y="160">送信｜受信</text><text x="286" y="178" class="mut">中央：音響隔離板</text>
-</svg><figcaption>垂直は縦波を垂直に、斜角はくさびで斜めに入れて鋼中で横波に変える。二振動子は送受信を分ける</figcaption></figure>
+<figure><svg class="dg" viewBox="0 0 400 232" role="img" aria-label="垂直・斜角・二振動子探触子の構造と、超音波の進む向き">
+<path class="st" d="M4 134H396V198H4z" opacity=".6"/><path class="ln" d="M4 134H396"/>
+<rect class="bx" x="18" y="40" width="84" height="94"/><rect class="st" x="24" y="48" width="72" height="62"/><rect x="24" y="110" width="72" height="10" fill="var(--flaw)"/><rect class="pr" x="18" y="122" width="84" height="12" stroke-width="1.5"/>
+<text x="28" y="18">垂直探触子</text><text x="41" y="84">ダンパ</text><path class="ln" d="M30 146V129" stroke-width="1"/><text x="8" y="159">保護膜</text>
+<path class="pr" d="M60 136L60 188M56.2 180.9L60 188 63.8 180.9"/><text x="68" y="184">縦波</text>
+<path class="bx" style="stroke:var(--mut)" d="M130 134L130 112 188 66 240 134z"/>
+<path class="st" d="M188 66L188 40 254 40 254 134 240 134z"/>
+<path d="M142.8 96L169.5 74.8" stroke="var(--flaw)" stroke-width="9"/>
+<path class="pr" d="M159 89L194.7 134"/><path class="pr" d="M194.7 134L251.1 186M243.4 184L251.1 186 248.4 178.5"/>
+<path class="ln" d="M194.7 134L220.9 101" stroke-dasharray="4 3"/>
+<text x="150" y="18">斜角探触子</text><text x="202" y="60">吸音材</text><text x="133" y="130">くさび</text><text x="202" y="188">横波</text>
+<rect class="bx" x="288" y="40" width="104" height="94"/><path class="ln" d="M340 36V134" stroke-width="3"/>
+<path d="M298.3 90.9L327.6 84.1M381.7 90.9L352.4 84.1" stroke="var(--flaw)" stroke-width="9"/>
+<path class="pr" d="M314 92L323.7 134"/><path class="pr" d="M323.7 134L340 163.3M333.3 159L340 163.3 339.8 155.3"/>
+<path class="pr" d="M340 163.3L356.3 134"/><path class="pr" d="M356.3 134L366 92M368.1 99.7L366 92 360.8 98"/>
+<text x="314" y="14">二振動子</text><text x="340" y="31" text-anchor="middle" class="mut">音響隔離面</text><text x="299" y="62">送信</text><text x="355" y="62">受信</text><text x="340" y="182.3" text-anchor="middle">ここで交わる</text>
+<rect x="6" y="212" width="22" height="9" fill="var(--flaw)"/><text x="34" y="221">振動子</text><path class="ln" d="M96 217h26" stroke-dasharray="4 3"/><text x="128" y="221">くさびの底ではね返った分</text><rect class="st" x="304" y="210" width="22" height="12" opacity=".6"/><text x="332" y="221">鋼</text>
+</svg><figcaption>垂直は縦波を垂直に入れる。斜角は、くさびで斜めに入れて鋼の中で横波に変え、はね返った分は前の側の吸音材が吸う。二振動子は、内側が高くなるように傾けて、2つのビームを交わらせる</figcaption></figure>
 <ul>
-<li><b>垂直探触子</b>：前面板・振動子・ダンパ（背面材）。ダンパで振動を早く止めてパルスを短くする。縦波を垂直に入れる。</li>
-<li><b>斜角探触子</b>：振動子・<b>くさび</b>（アクリル樹脂）・<b>吸音材</b>。振動子が出すのは縦波で、鋼中で横波に変わる。くさび内の不要な反射波を吸音材が吸う。屈折角は45°・60°・65°・70°など。</li>
-<li><b>二振動子垂直探触子</b>：送信用と受信用を音響隔離板で分け、少し内側に傾ける。2つのビームが<b>交わる深さで感度が最も高く</b>、それより浅くても深くても下がる。<b>表面近くのきず・薄板・厚さ測定</b>に向く。</li>
+<li><b>垂直探触子</b>：<b>保護膜</b>（振動子がすり減らないように守る薄い層）・振動子・<b>ダンパ</b>（振動子背面材）。ダンパで振動を早く止めてパルスを短くする。縦波を垂直に入れる。<b>保護膜は、垂直探触子だけ</b>で使う名前。ダンパは、斜角や二振動子でも、振動子の背中に付く（上の図では省いた）。</li>
+<li><b>斜角探触子</b>：振動子・<b>くさび</b>（アクリル樹脂）・<b>吸音材</b>。振動子が出すのは縦波で、鋼中で横波に変わる。くさびの底ではね返って鋼に入らなかった分は、<b>前の側（超音波の進む側）</b>にある吸音材が吸う。屈折角は45°・60°・65°・70°など。超音波はくさびの中を通ってから試験体に入るので、入射点を0点に合わせると、送信パルス T は<b>0点より左</b>になる。</li>
+<li><b>接近限界長さ</b>：斜角探触子の、入射点から探触子の<b>先端</b>までの長さ。短いほど、溶接部の近くまで寄せられる。</li>
+<li><b>二振動子垂直探触子</b>：送信用と受信用を<b>音響隔離面</b>で分け（送信した超音波が、試験体を通らずに受信側へ回り込むのを防ぐ）、<b>内側が高くなるように少し傾ける</b>。2つのビームが<b>交わる深さで感度が最も高く</b>、それより浅くても深くても下がる。<b>表面近くのきず・薄板・厚さ測定</b>に向く。</li>
+<li>二振動子の2つのビームが交わっている範囲を<b>交束範囲</b>、探傷面から交束範囲までの最も短い距離を<b>交束距離</b>と言う（厚さ測定の JIS Z 2355-1 では、交軸範囲・交軸距離と書く）。</li>
 <li><b>水浸探触子</b>：水中で使う（縦波）。ビームを絞る集束形もある。</li>
 <li><b>広帯域探触子</b>：ごく短いパルスを出す。分解能が良く、林状エコーを減らす手にもなる。</li>
 </ul>
-<div class="mem"><b>覚え方</b>斜角探触子には「くさびと吸音材」がつく（垂直は前面板・振動子・ダンパ）。二振動子は「浅い所の専門」：表面近く・薄板・厚さ測定。</div>
+<div class="mem"><b>覚え方</b>斜角探触子には「くさびと吸音材」がつく（垂直は保護膜・振動子・ダンパ）。部品は役目で：<b>保護膜は守る、ダンパは止める、くさびは斜めにする、隔離面はさえぎる</b>。二振動子は「浅い所の専門」：表面近く・薄板・厚さ測定。</div>
 <h3>探触子の表示の読み方</h3>
 <div class="scroll"><table>
 <tr><th>表示</th><th>意味</th></tr>
 <tr><td class="nb"><b>5Z20N</b></td><td>5 MHz・PZT（Z）・直径20 mm・垂直（N）</td></tr>
-<tr><td class="nb"><b>5Z10×10A70</b></td><td>5 MHz・PZT・10 mm×10 mm・斜角（A）・屈折角70°</td></tr>
+<tr><td class="nb"><b>2C30N</b></td><td>2 MHz・Z 以外の圧電磁器（C）・直径30 mm・垂直</td></tr>
+<tr><td class="nb"><b>5Z10×10A70</b></td><td>5 MHz・PZT・高さ10 mm×幅10 mm・斜角（A）・屈折角70°</td></tr>
 <tr><td class="nb"><b>2Z10×10A45</b></td><td>2 MHz・PZT・10 mm×10 mm・斜角・屈折角45°</td></tr>
 <tr><td class="nb"><b>5Z10/2NDF10</b></td><td>5 MHz・PZT・直径10 mm を2つに分けた（10/2）・垂直（N）・二振動子（D）・ビームが交わる深さ10 mm（F10）</td></tr>
 </table></div>
+<p>材料の記号（JIS Z 2350）：<b>Z</b>＝ジルコンチタン酸鉛系の磁器（PZT）、<b>C</b>＝Z 以外の圧電磁器、<b>Q</b>＝水晶、<b>P</b>＝ポリマー、<b>K</b>＝コンポジット、<b>M</b>＝材料を特定しない。四角い振動子は「<b>高さ×幅</b>」の順。いちばん前に <b>B</b> が付けば、広帯域。</p>
 <div class="mem"><b>覚え方</b>読む順は「周波数 → 材料 → 大きさ → 形式 → 屈折角」で、数字と文字が交互に並ぶ。N は垂直、A は斜角（英語の Normal・Angle と結ぶと覚えやすい）。D が付けば二振動子（Double）、I は水浸（Immersion）。</div>
 <h3>ケーブルと接触媒質</h3>
-<p>探触子ケーブルの種類や長さ、探触子を替えたら感度を調整し直します。<b>接触媒質</b>はマシン油・グリセリン（ペースト）・水など。空気を除くためのもので、<b>グリセリンはマシン油より伝達効率が良い</b>。膜の厚さでエコー高さが変わるので、感度調整と探傷で同じ接触媒質を使い、エコーが落ち着いてから読みます。</p>
-<div class="hot"><b>出題のツボ</b>　Aスコープの縦軸・横軸／増幅直線性と時間軸直線性の取り違え／3つの分解能の定義／斜角探触子の構造（振動子・くさび・吸音材）を図で問う／探触子の表示記号／リジェクションは使わない／エコーの記号（T・F・B・S・W）／二振動子は交わる深さで感度が最高。</div>
+<p>探触子ケーブルの種類や長さ、探触子を替えたら感度を調整し直します。<b>接触媒質</b>はマシン油・グリセリン（ペースト）・水など。空気を除くためのものです。なめらかな面ではマシン油でよく、<b>表面が粗い時は、マシン油や水より、濃いグリセリン（75 %以上の水溶液）やグリセリンペースト</b>の方がよく伝わります。音響インピーダンスが大きく、粘りがあってすき間を埋めるからです。膜の厚さでエコー高さが変わるので、感度調整と探傷で同じ接触媒質を使い、エコーが落ち着いてから読みます。</p>
+<div class="hot"><b>出題のツボ</b>　Aスコープの縦軸・横軸／増幅直線性と時間軸直線性の取り違え／3つの分解能の定義／斜角探触子の構造（振動子・くさび・吸音材）を図で問う／探触子の表示記号／リジェクションは使わない／エコーの記号（T・F・B・S・W）／二振動子は交わる深さで感度が最高／つまみを動かすと何が変わるか（高さ・位置・間隔）／部品の役目（保護膜・ダンパ・音響隔離面）／接近限界長さ。</div>
 <div class="nav2"><button class="btn" data-quiz="4">第4章の問題を解く</button><button class="btn g" data-cards="4">第4章の暗記カード</button><button class="btn g" data-next="5">次の章へ</button></div>
 </article>
 <article class="chap" id="ch5" data-title="試験片と探傷の準備" hidden>
@@ -535,13 +579,24 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <tr><th>名前</th><th>探傷</th><th>主な使い道と、形の目印</th></tr>
 <tr><td><b>STB-N1</b></td><td>垂直</td><td>鋼板の感度調整。厚さ25 mm、直径<b>5.6 mm</b>の平底穴（標準穴）が深さ15 mm の所にある</td></tr>
 <tr><td>STB-G</td><td>垂直</td><td>厚い板・鍛鋼品などの感度調整と、性能の測定。V2〜V8 と V15-1〜V15-5.6 の形式がある（V15-5.6＝距離150 mm・平底穴の直径5.6 mm）</td></tr>
-<tr><td><b>STB-A1</b></td><td class="nb">斜角<br>（垂直も）</td><td>斜角探触子の<b>入射点</b>（R100の円弧）、<b>STB屈折角</b>（目盛のある穴）、<b>測定範囲</b>の調整。垂直探触子の時間軸の調整にも使う</td></tr>
+<tr><td><b>STB-A1</b></td><td class="nb">斜角<br>（垂直も）</td><td>斜角探触子の<b>入射点</b>と<b>測定範囲</b>（R100の円弧）、<b>STB屈折角</b>（目盛のある穴）。垂直探触子の時間軸の調整にも使う</td></tr>
 <tr><td><b>STB-A2</b></td><td>斜角</td><td>感度調整と区分線の作成。厚さ15 mm、標準穴 φ2×2・<b>φ4×4</b>・φ8×8 mm と、φ1.5 mm の貫通穴</td></tr>
 <tr><td>STB-A3<br>A31・A32</td><td>斜角</td><td>小形で軽い。1個で入射点・屈折角・測定範囲・感度を合わせられる</td></tr>
-<tr><td><b>RB-41</b></td><td>斜角</td><td>JIS Z 3060 の対比試験片。板厚に応じて No.1〜No.7。RB-41A の<b>φ3.0 mm の横穴</b>で区分線を作る</td></tr>
-<tr><td><b>RB-E</b></td><td class="nb">垂直<br>（二振動子）</td><td>JIS G 0801 の対比試験片。厚さのちがう段が並ぶ<b>階段状</b>。二振動子垂直探触子の距離振幅特性を調べ、感度を合わせる</td></tr>
+<tr><td><b>RB-41</b></td><td class="nb">斜角<br>（垂直も）</td><td>JIS Z 3060 の対比試験片。板厚に応じて No.1〜No.7。<b>横穴</b>（<b>φ3.0 mm</b>。厚い板用は φ6.0 mm）で、区分線を作り、感度を合わせる</td></tr>
+<tr><td><b>RB-E</b></td><td class="nb">垂直<br>（二振動子）</td><td>JIS G 0801 の対比試験片。厚さのちがう段が並ぶ<b>階段状</b>で、<b>3体で1組</b>（厚さ3〜60 mm）。二振動子垂直探触子の距離振幅特性を調べ、感度を合わせる</td></tr>
 </table></div>
-<div class="mem"><b>覚え方</b><ul><li>N1 は「ゴロク」＝φ5.6 の平底穴。</li><li>使う順も名前の順：<b>A1 で位置合わせ</b>（入射点・屈折角・測定範囲）→ <b>A2 で感度合わせ</b>（φ4×4＝「ヨンヨン」で区分線）。</li><li>RB-41A の横穴は φ3.0（こじつけ：41 の 4−1＝3）。</li><li>STB-G の V15 は <b>15 cm</b>（150 mm）。後ろの 5.6 は穴の直径。</li><li>「<b>RB-E は階段、二振動子とセット</b>」。</li></ul></div>
+<div class="mem"><b>覚え方</b><ul><li>N1 は「ゴロク」＝φ5.6 の平底穴。</li><li>使う順も名前の順：<b>A1 で位置合わせ</b>（入射点 → 測定範囲 → 屈折角）→ <b>A2 で感度合わせ</b>（φ4×4＝「ヨンヨン」で区分線）。</li><li>RB-41 の横穴は φ3.0（こじつけ：41 の 4−1＝3）。</li><li>STB-G の V15 は <b>15 cm</b>（150 mm）。後ろの 5.6 は穴の直径。</li><li>「<b>RB-E は階段、二振動子とセット</b>」。</li></ul></div>
+<h3>問われやすい寸法</h3>
+<div class="scroll"><table class="kv">
+<tr><th>試験片</th><th>寸法</th></tr>
+<tr><td class="nb">STB-N1</td><td>100×100 mm・厚さ<b>25</b> mm。探傷面から穴までの距離<b>15</b> mm・穴の直径<b>5.6</b> mm</td></tr>
+<tr><td class="nb">STB-G<br>V2・V3・V5・V8</td><td>穴までの距離が、順に20・30・50・80 mm。穴の直径はどれも2 mm</td></tr>
+<tr><td class="nb">STB-G<br>V15-1〜V15-5.6</td><td>穴までの距離はどれも<b>150 mm</b>。穴の直径は1・1.4・2・2.8・4・5.6 mm（後ろの数字のまま）</td></tr>
+<tr><td class="nb">STB-A1</td><td>R<b>100</b> の円弧。屈折角を読む穴は、<b>φ50</b>（34〜64°と60〜76°）と、<b>φ1.5</b>（74〜82°）</td></tr>
+<tr><td class="nb">STB-A2</td><td>厚さ<b>15</b> mm。標準穴は φ2×2・φ4×4・φ8×8 mm（直径×深さ）。φ1.5 mm の貫通穴は A2感度に使う</td></tr>
+<tr><td class="nb">RB-E</td><td>3〜10 mm（1 mm ごと）・12〜48 mm・54 mm と60 mm の3体</td></tr>
+</table></div>
+<p>穴までの距離が同じなら、エコー高さは<b>穴の面積に比例</b>します。V15-2 から V15-4 へ替えると、直径2倍＝面積4倍で、20 %のエコーは80 %（＋12 dB）になります。</p>
 <h3>時間軸（測定範囲）の調整</h3>
 <p>デジタル探傷器では、<b>音速</b>（鋼の縦波なら5900 m/s）と<b>0点</b>（探触子の中の遅れなどの補正）を合わせます。厚さの分かった試験片の底面エコー B<sub>1</sub>、B<sub>2</sub>…が正しい位置に並べば合っています。調整した音速と0点の値は記録に残します。</p>
 <figure><svg class="dg" viewBox="0 0 400 192" role="img" aria-label="厚さ25 mmの底面エコーが10目盛ごとに並ぶ様子">
@@ -554,7 +609,13 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <text x="36" y="186" class="mut">目盛（測定範囲125 mm・50目盛 → 1目盛＝2.5 mm）</text>
 </svg><figcaption>厚さ25 mm：B₁＝25 mm（10目盛）、B₂＝50 mm（20目盛）、B₃＝75 mm（30目盛）…</figcaption></figure>
 <div class="f"><span>目盛の位置 ＝ ビーム路程</span> <span>÷（測定範囲 ÷ 目盛の数）</span></div>
-<p>斜角探触子の測定範囲は、STB-A1 の R100 の円弧からのエコー（ビーム路程100 mm）を使って合わせます。</p>
+<p>斜角探触子の測定範囲は、STB-A1 の R100 の円弧からのエコーを使って合わせます。円弧の中心に細い溝（スリット）があり、戻った超音波の一部がそこで反射して、また円弧へ向かいます。だからエコーは <b>100 mm、200 mm …と繰り返し</b>出ます。</p>
+<ul>
+<li>例：測定範囲250 mm（50目盛・1目盛5 mm）なら、1回目を<b>20目盛</b>、2回目を<b>40目盛</b>に合わせる。</li>
+<li>順番は、2つのエコーの<b>間隔</b>を音速で合わせてから、<b>位置</b>を0点で合わせる。</li>
+<li>斜角探触子だけを、屈折角のちがう物に替えたとき：鋼の中はどちらも横波なので、<b>音速はそのまま、0点だけ合わせ直す</b>（くさびの中を通る長さが変わるため）。入射点と屈折角は、新しい探触子で測り直す。</li>
+<li><b>入射点と屈折角を測るのは、斜角探傷だけ</b>。垂直探傷では要らない。</li>
+</ul>
 <h3>感度の調整と補正</h3>
 <ul>
 <li><b>感度調整</b>：指示書で決められた反射源（標準穴・横穴・底面など）のエコーを指定の高さに合わせ、そのときのゲインを基準にする。</li>
@@ -575,10 +636,11 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <p>同じ大きさの反射源でも、距離が変わるとエコー高さは変わります。そこで、距離を変えながらエコー高さを取って線で結び、きずを<b>同じ距離の基準</b>と比べます。この線が<b>距離振幅特性曲線</b>（DAC曲線）です。</p>
 <div class="scroll"><table class="kv">
 <tr><th>探傷</th><th>使う試験片と反射源</th><th class="nb">線の形</th></tr>
-<tr><td>垂直</td><td>STB-G の V2・V3・V5・V8・V15-2。距離20・30・50・80・150 mm に、<b>直径の同じ平底穴</b>（2 mm）がある組</td><td class="nb">下り坂</td></tr>
-<tr><td>斜角</td><td>STB-A2 の φ4×4 mm の穴、RB-41 の横穴 → <b>エコー高さ区分線</b>（第7章）</td><td class="nb">下り坂</td></tr>
+<tr><td>垂直</td><td>STB-G の V2・V3・V5・V8・V15-2。距離20・30・50・80・150 mm に、<b>直径の同じ平底穴</b>（2 mm）がある組</td><td class="nb">下り坂 ※</td></tr>
+<tr><td>斜角</td><td>STB-A2 の φ4×4 mm の穴、RB-41 の横穴 → <b>エコー高さ区分線</b>（第7章）</td><td class="nb">下り坂 ※</td></tr>
 <tr><td><b>垂直<br>（二振動子）</b></td><td><b>RB-E</b> の段ごとの底面</td><td class="nb"><b>山形</b></td></tr>
 </table></div>
+<p class="note">※ 下り坂になるのは、近距離音場より遠い所です。近距離音場の中では、音圧が山と谷を繰り返すので、きれいな下り坂になりません。</p>
 <figure><svg class="dg" viewBox="0 0 400 198" role="img" aria-label="階段状の試験片 RB-E と、二振動子探触子の距離振幅特性曲線">
 <text x="8" y="20">RB-E（横から見た形）</text>
 <path class="st" d="M12 62H172V150H140V126H108V106H76V90H44V76H12Z"/>
@@ -595,8 +657,9 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <li>二振動子は、2つのビームが交わる深さで感度が最も高い。それより薄くても厚くても下がるので、<b>山形</b>になる。</li>
 <li>JIS G 0801 では、<b>山の所の厚さ</b>（B<sub>1</sub> が最も高い段）の底面エコーで感度を合わせる。</li>
 <li>RB-E は、厚さ計の始業前点検（表示の誤差の確認）にも使える。</li>
+<li>探傷器の<b>距離振幅補償</b>（補正）は、この下がり方を回路で直して、同じ大きさのきずなら距離がちがっても同じ高さに見せるはたらき。「特性」と取り違えない。</li>
 </ul>
-<div class="mem"><b>覚え方</b>「<b>階段（RB-E）を測ると、山（特性曲線）になる</b>」。ふつうの垂直・斜角は、下り坂。</div>
+<div class="mem"><b>覚え方</b>「<b>階段（RB-E）を測ると、山（特性曲線）になる</b>」。ふつうの垂直・斜角は、近距離音場より遠くで、下り坂。</div>
 <h3>装置の力を表す「感度」：A1感度・A2感度・感度余裕値</h3>
 <p>名前は似ていますが、探傷の前の感度調整とは別物です。探傷器と探触子の組合せに、<b>どれだけ余裕があるか</b>を dB で表した値です。雑音が10 %になるゲインと、決められた反射源のエコーが50 %になるゲインとの差で求めます。</p>
 <div class="scroll"><table class="kv">
@@ -608,7 +671,7 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <div class="mem"><b>覚え方</b>STB-A2 の穴は使い分ける：<b>区分線は φ4×4、A2感度は φ1.5 の貫通穴</b>。値が大きいほど、余裕がある。</div>
 <h3>NDT指示書</h3>
 <p>レベル2がその試験体のために作る手順です。装置・探触子、測定範囲、感度、接触媒質、走査の方法、記録のしかたなどが書いてあり、レベル1は<b>そのとおりに</b>探傷します。自分の判断で条件を変えません。</p>
-<div class="hot"><b>出題のツボ</b>　試験片と使い道の組合せ（N1＝φ5.6、A1＝入射点・屈折角・測定範囲、A2＝φ4×4・区分線、RB-41A＝φ3.0の横穴）／B<sub>n</sub>が何目盛に出るか／感度調整と感度補正の違い／指示書どおりに行う／<b>RB-E＝階段状・二振動子</b>／A2感度＝φ1.5 の貫通穴／試験片方式と底面エコー方式。</div>
+<div class="hot"><b>出題のツボ</b>　試験片と使い道の組合せ（N1＝φ5.6、A1＝入射点・測定範囲・屈折角、A2＝φ4×4・区分線、RB-41＝φ3.0の横穴）／B<sub>n</sub>が何目盛に出るか／感度調整と感度補正の違い／指示書どおりに行う／<b>RB-E＝階段状・二振動子</b>／A2感度＝φ1.5 の貫通穴／試験片方式と底面エコー方式／R100 のエコーは100 mm ごと／探触子を替えたら0点。</div>
 <div class="nav2"><button class="btn" data-quiz="5">第5章の問題を解く</button><button class="btn g" data-cards="5">第5章の暗記カード</button><button class="btn g" data-next="6">次の章へ</button></div>
 </article>
 
@@ -673,8 +736,9 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <ul>
 <li>大きなきず・傾いたきずがあると、その位置で<b>底面エコーが下がる・消える</b>。表面の粗さ、底面が平行でない、接触不良でも下がるので見分ける。</li>
 <li><b>林状エコー</b>：粗い結晶粒（鋳鋼品など）の散乱で、細かいエコーが一面に出る。周波数を下げる。</li>
-<li><b>遅れエコー</b>：細長い試験体で、側面でモード変換した波が<b>底面エコーより後ろ</b>に出る。きずと見誤らない。</li>
+<li><b>遅れエコー</b>：細長い試験体で、側面でモード変換した波が<b>底面エコーより後ろ</b>に出る。きずと見誤らない。間隔は、直径（又は幅）の<b>約0.76倍</b>ずつ（例：直径40 mm の軸なら約30 mm ずつ後ろ）。</li>
 <li><b>残留エコー</b>：1つ前のパルスの多重エコーが消えないうちに次のパルスが出て、にせのエコーになる。<b>繰返し周波数を下げる</b>と消える。</li>
+<li><b>積算効果</b>：薄い板の小さいきずで、いくつもの道筋のエコーが同じ所に重なり、F<sub>1</sub> より F<sub>2</sub>・F<sub>3</sub> の方が高くなること。評価は、重なりの無い <b>F<sub>1</sub></b> でする。</li>
 </ul>
 <h3>丸棒などを円柱面から探傷するとき</h3>
 <figure><svg class="dg" viewBox="0 0 400 212" role="img" aria-label="丸棒を円柱面から探傷したときの超音波の道すじとAスコープ">
@@ -686,24 +750,24 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <text x="188" y="50" class="mut">T</text><path class="ln" d="M270 150v8M358 150v8" stroke-width="1"/><path class="fl" d="M296.3 150v26M329 150v26" stroke-width="1"/>
 <g text-anchor="middle"><text x="270" y="172" class="mut">d</text><text x="358" y="172" class="mut">2d</text><text x="296.3" y="190" dx="3" text-anchor="end" class="red">1.3d</text><text x="329" y="190" dx="-3" text-anchor="start" class="red">1.67d</text></g>
 <text x="392" y="208" text-anchor="end" class="mut">d＝直径</text>
-</svg><figcaption>B₁ と B₂ の間に、三角形や星形に遠回りした「円柱面エコー」が出る</figcaption></figure>
+</svg><figcaption>B₁ と B₂ の間に、三角形に遠回りした「円柱面エコー」が出る</figcaption></figure>
 <ul>
 <li>平らな探触子と丸い面は<b>線でしか触れない</b>。超音波が入りにくく、入ったビームも広がるので、感度が下がる。曲がりがきつい（半径が小さい）ほど大きく下がる。</li>
 <li>そこで、平らな試験片で合わせた感度には、曲面の分の<b>感度補正</b>をする。</li>
-<li><b>円柱面エコー</b>は、断面の中を三角形や星形に回って返るエコー。<b>B<sub>1</sub> と B<sub>2</sub> の間</b>に出る。</li>
+<li><b>円柱面エコー</b>は、断面の中を三角形や星形に遠回りして、底面エコーと底面エコーの間に出るエコー。<b>B<sub>1</sub> と B<sub>2</sub> の間</b>には、三角形に回った2つが、直径の<b>約1.3倍</b>と<b>約1.67倍</b>の所に出る（直径100 mm なら約130 mm と約167 mm）。1.3倍は縦波のまま正三角形に、1.67倍は途中で一部が横波に変わり、二等辺三角形に回った分。星形に回った分は、B<sub>2</sub> より後ろに出る。</li>
 </ul>
 <div class="mem"><b>覚え方</b>円柱面エコーは遠回りなので「<b>B<sub>1</sub> より後</b>」。B<sub>1</sub> より<b>手前</b>に出るエコーなら、きずを疑う。</div>
 <h3>JIS G 0801 によるきずの分類（鋼板）</h3>
-<p>対象は、厚さ 6〜300 mm の鋼板です。下の表は垂直探触子の分け方です。</p>
+<p>対象は、原子炉・ボイラ・圧力容器などに使う、厚さ <b>6〜300 mm の炭素鋼又は合金鋼の鋼板</b>です（ステンレス鋼の板は除く）。下の表は、<b>厚さ200 mm 以下</b>の鋼板を垂直探触子で調べる時の分け方です（200 mm を超える鋼板には、別の決まりがある）。</p>
 <div class="scroll"><table class="kv">
 <tr><th>分類</th><th>きずエコー高さ F<sub>1</sub>（底面エコーが100 %以上ある所）</th></tr>
 <tr><td>軽きず ○</td><td>25 %＜F<sub>1</sub>≦50 %</td></tr>
 <tr><td>中きず △</td><td>50 %＜F<sub>1</sub>≦100 %</td></tr>
 <tr><td>重きず ×</td><td>100 %＜F<sub>1</sub></td></tr>
 </table></div>
-<p class="note">底面エコーが100 %に届かない所では F<sub>1</sub>／B<sub>1</sub> で同じように分け、底面エコー B<sub>1</sub> が<b>50 %以下に下がった所は重きず</b>とします。</p>
+<p>底面エコーが100 %に届かない所では F<sub>1</sub>／B<sub>1</sub> で同じように分けます。そして、底面エコー B<sub>1</sub> が<b>50 %以下に下がった所は、F<sub>1</sub> が低くても重きず</b>です。例：F<sub>1</sub>＝30 %・B<sub>1</sub>＝45 % → F<sub>1</sub> だけ見ると軽きずに見えるが、<b>重きず ×</b>。</p>
 <p><b>二振動子垂直探触子</b>では、目盛の50 %の高さを <b>DM線</b>、その＋6 dB を DH線、−6 dB を DL線とします。DL線を超えたら○、DM線を超えたら△、DH線を超えたら×で、境目は同じ 25・50・100 %です。これは、探触子を圧延方向と<b>直角</b>に動かす <b>X走査</b>の分け方。圧延方向に動かす <b>Y走査</b>は1段きびしく、DM線を超えたら×になります。</p>
-<p class="note">対象の厚さ・探触子の選び方（13 mm・60 mm）・二振動子の線は、2008年版の文で確かめた値です。いまの2023年版の細部は、協会の教科書で確かめてください。</p>
+<p class="note">対象の範囲・分類の表・RB-E の厚さは、いまの2023年版で確かめました（規格の見本と、協会の記事）。探触子の選び方（13 mm・60 mm）、二振動子の DH・DM・DL線、X走査・Y走査の細部は、一つ前の2008年版の文によります。協会の教科書があれば、そちらを優先してください。</p>
 <div class="mem"><b>覚え方</b>境目は <b>25・50・100</b> の倍々：25 %を超えたら○（軽）、50 %を超えたら△（中）、100 %を超えたら×（重）。</div>
 <h3>鍛鋼品の垂直探傷（JIS G 0587）</h3>
 <ul>
@@ -714,18 +778,18 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 </ul>
 <div class="mem"><b>覚え方</b>鍛鋼品は「<b>低い周波数・底面で感度・DGS で大きさ</b>」。</div>
 <h3>水浸法</h3>
-<p>試験体を水に入れるか、探触子との間を水で満たして、<b>水を通して</b>超音波を入れる方法です。探触子が触れないので、押しつけ方でエコーが変わらず、自動の探傷に向きます。</p>
+<p>試験体を水に入れるか（<b>全没水浸法</b>）、探触子との間だけを水で満たして（<b>局部水浸法</b>）、<b>水を通して</b>超音波を入れる方法です。探触子が触れないので、押しつけ方でエコーが変わらず、自動の探傷に向きます。水の中の<b>泡やごみ</b>はエコーを乱し、<b>水温</b>が変わると音速も変わるので、どちらにも気を付けます。</p>
 <figure><svg class="dg" viewBox="0 0 400 206" role="img" aria-label="水浸法の置き方とAスコープ">
 <rect x="6" y="30" width="146" height="160" fill="light-dark(#dcecf3,#16303a)"/><path class="ln" d="M6 30h146" stroke-dasharray="4 3" stroke-width="1"/>
 <rect class="bx" x="62" y="16" width="34" height="36"/><text x="104" y="24" class="mut">探触子</text>
 <path class="pr" d="M79 52V160"/><rect class="st" x="14" y="118" width="130" height="42" opacity=".75"/>
 <path d="M66 142h26" stroke="var(--flaw)" stroke-width="4"/>
-<text x="88" y="88">水距離</text><text x="14" y="112" class="mut">水</text><text x="100" y="146">鋼板</text>
-<rect class="bx" x="172" y="30" width="222" height="122"/><path class="pr" d="M172 152H177L180 36L183 152H243L246 34L249 152H267L270 110L273 152H287L290 84L293 152H323L326 78L329 152H394" stroke-width="2"/>
-<text x="190" y="46">T</text><text x="242" y="30" dy="-4">S</text><text x="266" y="104" class="red">F</text><text x="286" y="78">B₁</text><text x="322" y="72">S₂</text>
-<path class="ln" d="M246 164H290M246 159v10M290 159v10"/><text x="296" y="169" class="mut">板厚の分</text>
-<path class="ln" d="M246 188H326M246 183v10M326 183v10"/><text x="332" y="193" class="mut">水距離の分</text>
-</svg><figcaption>試験体の表面からも大きなエコー S が返る。きずは S と B₁ の間を見る</figcaption></figure>
+<text x="88" y="88">水距離</text><text x="14" y="112" class="mut">水</text><text x="20" y="146">鋼板</text><text x="98" y="146" class="red">きず</text>
+<rect class="bx" x="172" y="30" width="222" height="122"/><path class="pr" d="M172 152H177L180 36L183 152H243L246 34L249 152H267L270 110L273 152H287L290 84L293 152H309L312 78L315 152H394" stroke-width="2"/>
+<text x="190" y="46">T</text><text x="242" y="30" dy="-4">S</text><text x="266" y="104" class="red">F</text><text x="283" y="78">B₁</text><text x="308" y="72">S₂</text>
+<path class="ln" d="M243 164H287M243 159v10M287 159v10"/><text x="296" y="169" class="mut">板厚の分</text>
+<path class="ln" d="M243 188H309M243 183v10M309 183v10"/><text x="318" y="193" class="mut">水距離の分</text>
+</svg><figcaption>試験体の表面からも大きなエコー S が返る。きずは S と B₁ の間を見る（T〜S と S〜S₂ は、どちらも水の中の往復なので同じ間隔。板厚の分は、見やすいように広げてある）</figcaption></figure>
 <ul>
 <li>エコーの順は <b>T → S → F → B<sub>1</sub></b>。</li>
 <li>水距離が短いと、2回目の表面エコー S<sub>2</sub> が B<sub>1</sub> より手前に出て、きずと紛れる。</li>
@@ -736,7 +800,8 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <div class="f">t ＝ C × T ÷ 2　（T：往復の時間）</div>
 <ul>
 <li>例：鋼（5900 m/s）で 8.0 μs → 5900×8.0×10<sup>−6</sup>÷2＝0.0236 m＝<b>23.6 mm</b>。2で割り忘れると47.2 mm。</li>
-<li>厚さ計（主に二振動子探触子）は、測る材料の<b>音速を正しく設定</b>する。音速を大きく設定すると厚く表示される。</li>
+<li>厚さ計（主に二振動子探触子）は、測る材料の<b>音速を正しく設定</b>する。音速を大きく設定すると厚く表示される。設定より<b>速い</b>材料を測ると、<b>薄く</b>表示される。</li>
+<li>二振動子では、超音波が送信側から受信側へ少し斜めに進む。試験片で<b>0点調整</b>をすると、その分の誤差もいっしょに直る。</li>
 <li>B<sub>1</sub>〜B<sub>2</sub> の間隔で測ると、0点のずれの影響を受けにくい。</li>
 <li>調整は、厚さの分かった試験片（測る物と同じ材質）で、0点と音速を合わせる。</li>
 </ul>
@@ -745,15 +810,54 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <tr><th>測る間隔</th><th>使う物</th><th>向く所</th></tr>
 <tr><td>0点〜B<sub>1</sub></td><td>二振動子探触子（ふつうの厚さ計）</td><td>腐食した物・減肉の測定。0点の調整が要る</td></tr>
 <tr><td>S〜B<sub>1</sub></td><td>遅延材付き探触子・水浸</td><td>薄い物の精密な測定</td></tr>
-<tr><td>B<sub>1</sub>〜B<sub>2</sub>（多重エコー）</td><td>1個の振動子の探触子</td><td><b>塗膜の上から</b>。塗膜の分が入らない</td></tr>
+<tr><td>B<sub>1</sub>〜B<sub>2</sub>（多重エコー）</td><td>おもに、1個の振動子の探触子</td><td><b>塗膜の上から</b>。塗膜の分が入らない</td></tr>
 </table></div>
+<h3>表示の直し方（計算で出る3つの形）</h3>
+<div class="scroll"><table>
+<tr><th style="width:32%">場面</th><th>式と例</th></tr>
+<tr><td>設定した音速と、実際の音速がちがう</td><td>実際の厚さ＝表示値 ×（<b>実際の音速 ÷ 設定した音速</b>）。鋼 5900 に合わせたままアクリル（2730）を測って 43.2 mm → 43.2×2730÷5900≒<b>20.0 mm</b></td></tr>
+<tr><td>音速が分からない・変えられない</td><td>厚さの分かる所で <b>K＝実際の厚さ ÷ 表示値</b>（音速補正係数）を出し、ほかの表示値に掛ける。実際26.5 mm・表示25.0 mm → K＝<b>1.06</b></td></tr>
+<tr><td>塗膜の上から 0点〜B<sub>1</sub> で測った</td><td>鋼の厚さ＝表示値 − 塗膜の厚さ ×（<b>鋼の音速 ÷ 塗膜の音速</b>）。表示12.5 mm・塗膜1.0 mm（2360 m/s）→ 12.5−1.0×5900÷2360＝<b>10.0 mm</b></td></tr>
+</table></div>
+<div class="mem"><b>覚え方</b>足し算・引き算でなく<b>掛け算（比）</b>で直す。塗膜は音速が遅いので、<b>見かけは2倍以上に厚く</b>出る。</div>
+<h3>厚さ測定の段取り（JIS Z 2355-1）</h3>
+<div class="scroll"><table class="kv">
+<tr><th>測定方法</th><th>やり方</th></tr>
+<tr><td class="nb">1回測定法</td><td>決めた測定点を、1回測る</td></tr>
+<tr><td class="nb"><b>2回測定法</b></td><td>同じ点で、音響隔離面の向きを<b>90°</b>変えて2回測り、<b>小さい方</b>をとる</td></tr>
+<tr><td class="nb"><b>多点測定法</b></td><td>測定点を中心に、<b>直径30 mm の円</b>の中の多数の点を測り、<b>最も小さい値</b>をとる（指定が無いとき）</td></tr>
+<tr><td class="nb"><b>連続測定法</b></td><td>測定線に沿って<b>5 mm 以下</b>の間隔（指定が無いとき）で測り、厚さの変化を<b>断面</b>で表す。隔離面は測定線に直角</td></tr>
+<tr><td class="nb"><b>精密測定法</b></td><td>測定点を増やして範囲の全体を測り、<b>等高線</b>などで平面に表す</td></tr>
+</table></div>
+<ul>
+<li><b>測る前</b>：使い方・腐食の様子・目的から、測定点や測定線を決める。残っている厚さを<b>前もって推定</b>しておく（おかしな値に気付ける）。<b>残存厚さ</b>は、元の厚さから減った分を引いた、今残っている厚さ。</li>
+<li><b>前処理</b>：浮いたさび・スケール・はがれた塗膜を取り除く（下に空気のすき間があり、超音波が通らない）。削り過ぎない。<b>よく密着した塗膜</b>で、底面エコーが十分に出るなら、塗膜の上から測ってよい。</li>
+<li><b>接触媒質</b>：粗い面には、75 %以上のグリセリン水溶液かグリセリンペースト。曲面で余分にたまると、その中だけを通った超音波を読んで、<b>0〜1 mm くらいのありえない薄い値</b>が出ることがある → ふき取って測り直す。</li>
+<li><b>温度</b>：ふつうの厚さ計と探触子は<b>0〜50 ℃</b>。<b>50 ℃ を超えたら、高温用の探触子と接触媒質</b>を使い、当てる時間は製造業者の決めたとおりに短くする。0 ℃ より低い所では、その温度で使える専用の探触子と、凍らない接触媒質を使う。</li>
+<li><b>管</b>：外径がおよそ10 mm より小さい細い管は、<b>高分解能の一振動子探触子と広帯域の厚さ計</b>（10 mm は、JIS の前の版〔2005年版〕がすすめていた境目。いまの版に数字は無い）。外径25 mm 以上なら、ふつうの二振動子でよい。</li>
+<li><b>測定下限</b>：その厚さ計で正しく測れる、最も薄い厚さ。段のある試験片（RB-T など）を測り、表示と実際の差が誤差の範囲に収まる、最も薄い段をとる。</li>
+</ul>
+<h3>調整の確認と、点検の種類（JIS Z 2355-1・-2）</h3>
+<ul>
+<li>調整の値は、測定の<b>始めと終わりと、途中でも</b>確かめる。許される範囲を超えてずれていたら、調整し直し、<b>前に確かめた時より後に測った所を、測り直す</b>。</li>
+<li><b>必ず調整し直す時</b>：装置の動きがおかしい・部品（探触子など）を替えた・<b>測る人が替わった</b>・電源を入れ直した・材料が変わった・温度が大きく変わった。</li>
+</ul>
+<div class="scroll"><table class="kv">
+<tr><th>点検</th><th>いつ・だれが</th></tr>
+<tr><td class="nb">日常点検<br>（始業前点検）</td><td>測る前に、使う人が行う</td></tr>
+<tr><td class="nb"><b>定期点検</b></td><td><b>1年以内ごと</b>に、決められた性能を保っているかを確かめる</td></tr>
+<tr><td class="nb">特別点検</td><td>落とした・強い衝撃を受けた・修理した後など</td></tr>
+<tr><td class="nb">出荷前検査</td><td>厚さ計を売る側が行う</td></tr>
+</table></div>
+<p>扱い方：ケーブルは<b>接栓（コネクタ）を持って</b>抜き差しする。使った後は接触媒質をふき取る。探触子は、次の点へ移すたびに面から離す。</p>
+<div class="mem"><b>覚え方</b>名前で覚える：「<b>2回</b>は90°で小さい方、<b>多点</b>は30 mm の円、<b>連続</b>は線で断面、<b>精密</b>は面で等高線」。ずれが見つかったら「<b>前に確かめた所まで戻って、やり直し</b>」。</div>
 <h3>厚さ計の表示がおかしいときは、波形を見る</h3>
 <figure><svg class="dg" viewBox="0 0 400 206" role="img" aria-label="厚さ計のAスコープ。平らな底面と、腐食した底面">
 <text x="8" y="18">平らな底面</text><rect class="bx" x="8" y="28" width="184" height="104"/>
-<path class="pr" d="M8 132H17L20 56L23 132H91L94 48L97 132H161L164 76L167 132H192" stroke-width="2"/>
-<text x="14" y="50" class="mut">0点</text><text x="86" y="44">B₁</text><text x="156" y="72">B₂</text>
-<path class="ln" d="M20 146H92M20 141v10M92 141v10"/><text x="56" y="168" text-anchor="middle" class="mut">0点〜B₁</text>
-<path class="ln" d="M96 146H162M96 141v10M162 141v10"/><text x="129" y="168" text-anchor="middle" class="mut">B₁〜B₂</text>
+<path class="pr" d="M8 132H17L20 56L23 132H91L94 48L97 132H165L168 76L171 132H192" stroke-width="2"/>
+<text x="14" y="50" class="mut">0点</text><text x="86" y="44">B₁</text><text x="160" y="72">B₂</text>
+<path class="ln" d="M17 146H91M17 141v10M91 141v10"/><text x="54" y="168" text-anchor="middle" class="mut">0点〜B₁</text>
+<path class="ln" d="M91 146H165M165 141v10"/><text x="128" y="168" text-anchor="middle" class="mut">B₁〜B₂</text>
 <text x="8" y="196" class="mut">どちらも厚さに当たる</text>
 <text x="212" y="18">裏面が腐食した所</text><rect class="bx" x="212" y="28" width="180" height="104"/>
 <path class="pr" d="M212 132H218L221 60L224 132H272L278 104L283 116L290 78L297 108L303 92L310 120L316 110L324 132H392" stroke-width="2"/>
@@ -762,25 +866,26 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 </svg><figcaption>左：平らな底面。右：裏面が腐食した所は、低い山がいくつも重なる</figcaption></figure>
 <div class="scroll"><table>
 <tr><th>表示</th><th>疑うこと</th></tr>
-<tr><td>まわりの約<b>2倍</b></td><td>B<sub>1</sub> を飛ばして、B<sub>2</sub> を読んだ（薄い所で起きやすい）</td></tr>
-<tr><td>まわりの約<b>半分</b></td><td>板の中ほどの、層状のきず（ラミネーション）を読んだ</td></tr>
-<tr><td>ばらつく・出ない</td><td>裏面の腐食・粗い表面・接触不良</td></tr>
+<tr><td>推定の約<b>2倍</b></td><td>B<sub>1</sub> を飛ばして、B<sub>2</sub> を読んだ（薄い所で起きやすい）</td></tr>
+<tr><td>推定の約<b>半分</b></td><td>板の中のきず。<b>広い範囲で安定</b>して出れば<b>ラミネーション</b>、探触子を<b>少しずらすと元に戻れば小さい介在物</b></td></tr>
+<tr><td>ばらつく</td><td>裏面の腐食・粗い表面・接触不良</td></tr>
+<tr><td>出ない<span class="nb">（0000）</span></td><td>裏面の<b>孔食</b>（丸く深くえぐれた所）で、エコーが散って戻らない。接触不良</td></tr>
 </table></div>
+<p>この4つを、JIS Z 2355-1 では「<b>異常</b>」と呼び、原因を調べます。元の厚さより薄いだけなら、腐食で実際に起こることなので「異常」とは言いません。裏面に<b>段</b>がある所では、先に戻る<b>薄い方</b>の厚さが表示されます。</p>
 <ul>
 <li>表示器付きの厚さ計なら<b>Aスコープの波形</b>で、どのエコーを読んだかを確かめる。測る点も増やす。</li>
-<li>腐食した裏面のエコーは、山の頂点でなく<b>立ち上がり</b>を読む。先のとがった孔食は見落としやすい。</li>
-<li><b>2回測定法</b>：同じ点で探触子の向きを90°変えて2回測り、<b>小さい方</b>をとる。</li>
-<li>管は、二振動子の<b>音響隔離板が管の軸と直角</b>になるように当てる。</li>
+<li>腐食した裏面のエコーは、少しずつ違う距離から戻ったエコーが重なるので、<b>低くて幅が広い</b>。山の頂点でなく<b>立ち上がり</b>を読む。先のとがった孔食は見落としやすい。</li>
+<li>管は、二振動子の<b>音響隔離面が管の軸と直角</b>になるように当てる。</li>
 <li>熱い物は音速が遅くなるので、常温の設定のままだと実際より厚く表示される。</li>
 </ul>
 <div class="mem"><b>覚え方</b>「<b>2倍は B<sub>2</sub>、半分は板の中のきず</b>」。腐食は「<b>頂上でなく、ふもと</b>（立ち上がり）」を読む。</div>
-<div class="hot"><b>出題のツボ</b>　F／B<sub>F</sub>とF／B<sub>G</sub>の取り違え／ゲインの値の引き算の符号／6 dB低下法＝1/2の位置／半径を足す／林状エコーの原因と対策／遅れエコー／JIS G 0801 の探触子の選び方ときずの分類／厚さの計算（÷2）／<b>F／B<sub>G</sub>は1回・F／B<sub>F</sub>は毎回</b>／水浸法のエコーの順と水距離／円柱面エコーは B<sub>1</sub> と B<sub>2</sub> の間／厚さ計の2倍・半分の表示。</div>
+<div class="hot"><b>出題のツボ</b>　F／B<sub>F</sub>とF／B<sub>G</sub>の取り違え／ゲインの値の引き算の符号／6 dB低下法＝1/2の位置／半径を足す／林状エコーの原因と対策／遅れエコー／JIS G 0801 の探触子の選び方ときずの分類／厚さの計算（÷2）／<b>F／B<sub>G</sub>は1回・F／B<sub>F</sub>は毎回</b>／水浸法のエコーの順と水距離／円柱面エコーは B<sub>1</sub> と B<sub>2</sub> の間／厚さ計の2倍・半分の表示／B<sub>1</sub> が50 %以下なら重きず／JIS G 0801 の範囲（6〜300 mm・ステンレス鋼は除く）／2回・多点・連続・精密測定法／塗膜や音速ちがいの直し方／調整し直す時。</div>
 <div class="nav2"><button class="btn" data-quiz="6">第6章の問題を解く</button><button class="btn g" data-cards="6">第6章の暗記カード</button><button class="btn g" data-next="7">次の章へ</button></div>
 </article>
 <article class="chap" id="ch7" data-title="斜角探傷" hidden>
 <span class="tag s">専門</span>
 <h2>第7章　斜角探傷</h2>
-<p>斜角探触子で<b>横波を斜めに</b>入れます。余盛があって真上から探傷できない溶接部や、探傷面に垂直に近い割れ・融合不良などを見つけるのに使います。</p>
+<p>斜角探触子で<b>横波を斜めに</b>入れます。余盛があって真上から探傷できない溶接部や、探傷面に垂直に近い割れ・融合不良などを見つけるのに使います。溶接部では、特に指定が無ければ、探触子1個で送受信する<b>一探触子斜角法</b>で、ビームを<b>溶接線に直角</b>に向け、接触媒質を塗って探触子を直接当てます（<b>直接接触法</b>・JIS Z 3060）。</p>
 <h3>用語</h3>
 <div class="scroll"><table class="kv">
 <tr><th>用語</th><th>意味</th></tr>
@@ -789,10 +894,12 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <tr><td>STB屈折角</td><td>STB-A1 などで測った屈折角（斜角探傷だけの用語）</td></tr>
 <tr><td>探傷屈折角</td><td>試験体の中での屈折角</td></tr>
 <tr><td>ビーム路程 W</td><td>入射点からきずまでのビームの道のり</td></tr>
-<tr><td>探触子距離 y</td><td>入射点からきずの真上までの、試験面に沿った距離</td></tr>
-<tr><td>スキップ距離</td><td>ビームが底面で反射して試験面に戻るまでの、試験面に沿った距離（1.0S）</td></tr>
+<tr><td>探触子きず距離 y</td><td>入射点からきずの真上までの、試験面に沿った距離</td></tr>
+<tr><td>スキップ距離</td><td>入射点から、ビームが面で反射する点までの、試験面に沿った距離。底面に当たる点までが<b>0.5スキップ</b>（0.5S）、底面で反射して試験面に戻る点までが<b>1スキップ</b>（1.0S）</td></tr>
 <tr><td>探触子溶接部距離</td><td>入射点から溶接部の基準線（開先の中心など）までの、試験面に沿った距離</td></tr>
+<tr><td>接近限界長さ</td><td>入射点から探触子の先端までの長さ。先端が余盛に当たると、それより近づけない</td></tr>
 </table></div>
+<p>「ビーム路程」は、垂直探傷でも使うことば。入射点・屈折角・スキップ距離は、斜角探傷だけのことばです。</p>
 <h3>きずの位置の計算</h3>
 <figure><svg class="dg" viewBox="0 0 400 200" role="img" aria-label="直射法と一回反射法のビームの道すじ">
 <rect class="st" x="10" y="60" width="380" height="70" opacity=".55"/><path class="ln" d="M10 60h380M10 130h380"/>
@@ -810,7 +917,7 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <text x="10" y="186" class="mut">図は θ＝60°。赤い点がきず</text>
 </svg><figcaption>直射法は底面に当たるまで（0.5S まで）、一回反射法は底面で反射した後（0.5S〜1.0S）</figcaption></figure>
 <div class="scroll"><table class="kv">
-<tr><th>きずの位置</th><th class="nb">深さ d</th><th class="nb">探触子距離 y</th></tr>
+<tr><th>きずの位置</th><th class="nb">深さ d</th><th class="nb">探触子<br>きず距離 y</th></tr>
 <tr><td><b>直射法</b><br>（0.5S まで）</td><td class="nb">W cosθ</td><td class="nb">W sinθ</td></tr>
 <tr><td><b>一回反射法</b><br>（0.5S〜1.0S）</td><td class="nb">2t－W cosθ</td><td class="nb">W sinθ</td></tr>
 </table></div>
@@ -826,17 +933,31 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <tr><td>65°</td><td class="r">0.906</td><td class="r">0.423</td><td class="r">2.145</td></tr>
 <tr><td>70°</td><td class="r">0.940</td><td class="r">0.342</td><td class="r">2.747</td></tr>
 </table></div>
-<div class="mem"><b>覚え方</b><ul><li>屈折角 θ は縦の線から測る角。だから<b>縦（深さ）は cos、横（探触子距離）は sin</b>。</li><li>一回反射は、底面を鏡にして考える。きずは下にもう1枚ある板の中に映って見えるので、深さは 2t から引く：d＝2t－W cosθ。</li><li>cos60°はちょうど半分（0.5）。cos45°＝0.707、cos70°＝0.342。</li></ul></div>
+<div class="mem"><b>覚え方</b><ul><li>屈折角 θ は縦の線から測る角。だから<b>縦（深さ）は cos、横（探触子きず距離）は sin</b>。</li><li>一回反射は、底面を鏡にして考える。きずは下にもう1枚ある板の中に映って見えるので、深さは 2t から引く：d＝2t－W cosθ。</li><li>cos60°はちょうど半分（0.5）。cos45°＝0.707、cos70°＝0.342。</li></ul></div>
 <div class="key"><b>解き方の順番</b><ul><li>① 目盛を読んでビーム路程 W にする（測定範囲÷目盛の数×目盛）</li><li>② W<sub>0.5S</sub>＝t／cosθ と比べ、直射か一回反射かを決める</li><li>③ 直射なら d＝W cosθ、一回反射なら d＝2t－W cosθ。y はどちらも W sinθ</li></ul></div>
 <p>例：板厚20 mm・70°・W＝90 mm → W<sub>0.5S</sub>＝20÷0.342≒58.5 mm、W<sub>1.0S</sub>≒117 mm なので一回反射。d＝40－90×0.342≒<b>9.2 mm</b>、y＝90×0.940≒<b>84.6 mm</b>。</p>
+<h3>計算でよく問われる、ほかの3つの形</h3>
+<ul>
+<li><b>測定範囲を選ぶ</b>：1スキップのビーム路程（2t／cosθ）が入り、<b>大き過ぎない</b>範囲にする。例：板厚18 mm・70° → 2×18÷0.342≒105 mm なので<b>125 mm</b>。100 mm では足りず、500 mm では1目盛が粗くなる。</li>
+<li><b>きずの位置から、探触子の位置を出す</b>：深さ d のきずを直射で見るには、入射点からきずまで <b>d tanθ</b>。例：深さ12 mm・70° → 12×2.747≒33 mm。きずが溶接の中心より4 mm 手前なら、探触子溶接部距離は33＋4＝<b>37 mm</b>。</li>
+<li><b>標準試験片の穴が、何目盛に出るか</b>：下の表のビーム路程を、1目盛の長さで割る。</li>
+</ul>
+<div class="scroll"><table>
+<tr><th style="width:46%">反射源</th><th>最大になるビーム路程と例</th></tr>
+<tr><td>STB-A1 の <b>φ50</b> の穴（60〜76°を読む面から。中心の深さ30 mm）</td><td>30／cosθ − 25（半径の分を引く）<br>65°：71−25≒46 mm</td></tr>
+<tr><td>STB-A1 の <b>φ1.5</b> の穴（深さ15 mm）</td><td>15／cosθ<br>75°：≒58 mm</td></tr>
+<tr><td>STB-A2 の <b>φ4×4</b>（厚さ15 mm・1スキップ）</td><td>2×15／cosθ<br>65°：≒71 mm、70°：≒88 mm</td></tr>
+</table></div>
+<div class="mem"><b>覚え方</b>超音波は穴の<b>手前の面</b>ではね返る。だから大きい穴（φ50）は半径を引き、小さい穴（φ1.5）は引かなくてよい。</div>
 <h3>探傷前の調整（STB-A1・STB-A2）</h3>
 <ol>
 <li><b>入射点</b>：STB-A1 の R100 の円弧に向けて前後に動かし、エコーが最大の位置で、円弧の中心の刻みに当たる探触子上の点を読む。</li>
-<li><b>STB屈折角</b>：STB-A1 の穴のエコーが最大になる位置で、入射点の位置の目盛を読む。</li>
-<li><b>測定範囲</b>：R100 のエコーを使って時間軸を合わせる。</li>
-<li><b>区分線</b>：STB-A2 の φ4×4 mm（又は RB-41A の φ3.0 mm の横穴）で、ビーム路程を変えながらエコー高さを取り、H線を描く。</li>
+<li><b>測定範囲</b>：R100 のエコー（100 mm、200 mm …）を使って時間軸を合わせる。</li>
+<li><b>STB屈折角</b>：STB-A1 の穴のエコーが最大になる位置で、入射点の位置の目盛を読む。34〜76°は φ50 の穴、74〜82°は φ1.5 の穴。</li>
+<li><b>区分線</b>：STB-A2 の φ4×4 mm（又は RB-41 の φ3.0 mm の横穴）で、ビーム路程を変えながらエコー高さを取り、線で結ぶ。6 dB ずつずらした線も引いて、H線・M線・L線を決める。</li>
 </ol>
 <p>くさびが減ると入射点も屈折角も変わるので、作業の前に確かめます。デジタル探傷器には、測った STB屈折角や板厚を入力しないと y・d の表示が狂います。</p>
+<p><b>くさびの温度</b>が上がると、屈折角は<b>大きく</b>なります。アクリル樹脂の音速が、鋼よりずっと大きく下がるためです（70°の探触子で、10 ℃ につき約1°）。屈折角は、探傷する時と同じくらいの温度で測ります。</p>
 <h3>溶接部の探傷のしかた（JIS Z 3060:2015）</h3>
 <figure><svg class="dg" viewBox="0 0 400 190" role="img" aria-label="溶接部の断面と、探触子溶接部距離">
 <path class="st" d="M10 62H390V122H10Z" opacity=".55"/>
@@ -845,21 +966,22 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <path class="ln" d="M270 34V178" stroke-dasharray="4 4" stroke-width="1.2"/><text x="276" y="32" class="mut">中心線（基準）</text>
 <path class="pr" d="M207.3 62L280 104"/><circle cx="280" cy="104" r="4.5" fill="var(--flaw)"/><text x="292" y="114" class="red">きず</text>
 <path class="ln" d="M207.3 62V178M280 108V150" stroke-dasharray="2 3" stroke-width="1"/>
-<path class="ln" d="M207.3 144H280M207.3 139v10M280 139v10"/><text x="199.3" y="149" text-anchor="end">探触子距離 y</text>
+<path class="ln" d="M207.3 144H280M207.3 139v10M280 139v10"/><text x="199.3" y="149" text-anchor="end">探触子きず距離 y</text>
 <path class="ln" d="M207.3 170H270M207.3 165v10M270 165v10"/><text x="199.3" y="175" text-anchor="end">探触子溶接部距離</text>
 </svg><figcaption>y と探触子溶接部距離の差で、きずが中心線のどちら側にあるかが分かる（図は y の方が長い＝中心線の向こう側）</figcaption></figure>
 <div class="scroll"><table>
 <tr><th>母材の厚さ</th><th>探触子の屈折角</th></tr>
 <tr><td>6 mm 以上 25 mm 以下</td><td>65°・<b>70°</b></td></tr>
 <tr><td>25 mm を超え 75 mm 以下</td><td>60°・65°・70°</td></tr>
-<tr><td>75 mm を超える</td><td>60°・65° に、<b>45°</b>も合わせて使う</td></tr>
+<tr><td>75 mm を超える</td><td>60°・65° に、<b>45°</b>も合わせて使う（横波の音速が標準試験片とほぼ同じなら、70°も使ってよい）</td></tr>
 </table></div>
 <div class="mem"><b>覚え方</b>「<b>薄いほど寝かせる、厚いと立てる</b>」：薄い板は70°、厚い板は45°も足す。</div>
 <ul>
-<li><b>探す範囲</b>：片面からの探傷では、溶接部の両側から、直射法と一回反射法で溶接部の断面の全部にビームを通す。</li>
+<li><b>探す範囲</b>（突合せ溶接）：使うビーム路程が<b>250 mm 以下なら、片面の両側から、直射法と一回反射法</b>で。250 mm を超える厚い物は、両面の両側から直射法で。溶接部の断面の全部にビームを通す。</li>
+<li><b>屈折角の選び方</b>：割れや融合不良のような平らなきずは、<b>面に直角に近く当たる</b>ほどエコーが高い。予想されるきずの向き（開先の角度など）から選ぶ。</li>
 <li><b>母材の垂直探傷</b>：必要に応じて、ビームが通る部分の母材を先に垂直探傷し、妨げになるラミネーションなどが無いかを確かめる。</li>
 <li><b>時期</b>：最後の熱処理の後。時間がたってから出る割れ（低温割れ）の心配があれば、必要な時間を置いてから。</li>
-<li><b>調整と点検</b>：作業の始めに調整し、<b>4時間以内ごと</b>と作業の終わりに点検する。</li>
+<li><b>調整と点検</b>：入射点・STB屈折角・測定範囲・探傷感度を、作業の始めに調整し、<b>4時間以内ごと</b>と作業の終わりに点検する。ずれが小さければ、調整し直して続ける。<b>境目（測定範囲±2 %・感度4 dB・屈折角は公称の±2°）を超えたら、直前の調整（点検）より後に探傷した所を、やり直す</b>。屈折角が境目を超えた探触子は、交換するか補修する。感度が4 dB を超えて<b>上がって</b>いた時にやり直すのは、見つけたきずの所だけでよい。</li>
 </ul>
 <h3>エコー高さ区分線と領域（JIS Z 3060:2015）</h3>
 <figure><svg class="dg" viewBox="0 0 400 176" role="img" aria-label="区分線H・M・Lと領域I〜IV">
@@ -872,10 +994,12 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <text x="40" y="168" class="mut">ビーム路程 →（遠いほど区分線は下がる）</text>
 </svg><figcaption>H線を基準に、M線＝H線－6 dB、L線＝M線－6 dB。エコーの頂点がどの線の間にあるかで領域を決める</figcaption></figure>
 <ul>
-<li><b>H線</b>：標準穴のエコー高さをビーム路程ごとに取って結んだ線。<b>M線＝H線－6 dB</b>、<b>L線＝M線－6 dB（H線－12 dB）</b>。</li>
+<li><b>区分線</b>：標準穴のエコー高さをビーム路程ごとに取って結んだ線と、それを 6 dB ずつずらした線。この中の、<b>下から3番目以上</b>の線を選んで <b>H線</b>（感度を合わせる基準の線）とする。<b>M線＝H線－6 dB</b>、<b>L線＝M線－6 dB（H線－12 dB）</b>。</li>
 <li>領域：L線以下＝<b>I</b>、L線を超えM線以下＝<b>II</b>、M線を超えH線以下＝<b>III</b>、H線を超える＝<b>IV</b>。</li>
 <li><b>M検出レベル</b>はM線を超えるエコー、<b>L検出レベル</b>はL線を超えるエコーを対象にする（L の方が小さいきずまで拾う）。</li>
 <li><b>STB-A2 の φ4×4 で感度を合わせるとき</b>：70°は穴のエコーを<b>H線</b>に、65°は<b>M線</b>に合わせる。45°はH線に合わせてから 6 dB 上げる。<b>60°では使わない</b>（穴の角で反射するときに一部が縦波に変わり、エコーが弱くなるため）。</li>
+<li><b>RB-41 の横穴で感度を合わせるとき</b>：屈折角に関係なく<b>H線</b>に合わせる。厚い板用の φ6.0 mm の穴を使ったら、穴が大きい分として 3 dB を加える。</li>
+<li><b>STB-A2 を使えるのは</b>、板厚が<b>75 mm 未満</b>で、使うビーム路程が<b>150 mm 以下</b>のとき。音速のちがいが大きく、<b>探傷屈折角</b>（試験体の中での屈折角）で探触子を選ぶ材料でも使わず、RB-41 などを使う。</li>
 <li>区分線との差は dB で表す。例：きず64 %、M線40 % → 20 log(64／40)≒<b>＋4 dB</b>（M線＋4 dB）。</li>
 <li>H線より 6 dB 高い「U線」は、日本建築学会の規準で使う線。JIS Z 3060 の領域は H・M・L の3本で分ける。</li>
 </ul>
@@ -884,8 +1008,8 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <div class="scroll"><table class="kv">
 <tr><th>走査</th><th>動かし方</th><th>主な使い道</th></tr>
 <tr><td>前後走査</td><td>ビームの進む向きに沿って前後に</td><td>きずを探す・エコーを最大にする</td></tr>
-<tr><td>左右走査</td><td>ビームの進む向きと直角に（溶接線に沿って）</td><td>指示長さを測る</td></tr>
-<tr><td>首振り走査</td><td>その場で探触子の向きを変える</td><td>きずの向きに合わせてエコーを最大にする</td></tr>
+<tr><td>左右走査</td><td>ビームの進む向きと直角に（溶接線との距離を変えずに、溶接線に沿って）</td><td>指示長さを測る</td></tr>
+<tr><td>首振り走査</td><td>入射点を中心に、探触子の向きを変える</td><td>きずの向きに合わせてエコーを最大にする</td></tr>
 <tr><td>振子走査</td><td>きずを中心とする円の上を、きずに向けたまま動かす</td><td>きずの形（向き）を調べる</td></tr>
 <tr><td><b>ジグザグ走査</b></td><td>前後走査に少し首振りを交えながら、溶接線に沿って進む</td><td><b>ふだんの探傷</b>（溶接部の全体を探す）</td></tr>
 <tr><td>斜め平行走査</td><td>溶接線に対して斜めに向けたまま、溶接線に沿って動かす</td><td rowspan="3"><b>横割れ</b>（溶接線に直角な割れ）を探す</td></tr>
@@ -894,7 +1018,7 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 </table></div>
 <div class="mem"><b>覚え方</b>前後は「探す・最大にする」、左右は「長さを測る」、首振りは「向きを合わせる」、振子は「形を見る」。ジグザグは「ふだんの探傷」、斜め・線上・またぎは「横割れ」。</div>
 <h3>指示長さ</h3>
-<p>エコーが最大になる探触子溶接部距離で<b>左右走査</b>し、エコー高さが<b>L線を超えている範囲</b>の探触子の移動距離を、1 mm 単位で測って指示長さとします。少しの前後走査はしてよく、首振りはしません。</p>
+<p>エコーが最大になる探触子溶接部距離で<b>左右走査</b>し、エコー高さが<b>L線を超えている範囲</b>の探触子の移動距離を、1 mm 単位で測って指示長さとします。この時、<b>前後走査も行います</b>が、<b>首振り走査は行いません</b>。</p>
 <div class="key"><b>まちがえやすい所</b><ul><li>検出レベルが M でも L でも、指示長さは<b>いつも L線</b>で測る。「M検出レベルだから M線」ではない。</li><li>L線の高さは、そのきずの<b>ビーム路程の所</b>で読む（遠いほど L線は低い）。</li><li>公称周波数が 2〜2.5 MHz のときだけは、最大エコーの<b>1/2（−6 dB）</b>を超える範囲とする。</li></ul></div>
 <figure><svg class="dg" viewBox="0 0 400 198" role="img" aria-label="左右走査の結果から指示長さを読む例">
 <text x="50" y="14" class="mut">エコー高さ（%）</text>
@@ -913,12 +1037,12 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <text x="370" y="196" text-anchor="end" class="mut">探触子の位置（mm）</text>
 </svg><figcaption>L線＝30 % の例。44－18＝26 mm。M検出レベルで探傷しているときも、M線（60 %）ではなく L線で測る。エコーが出始める所で読まない</figcaption></figure>
 <ul>
-<li><b>断続するきず</b>：同じ深さとみなせる位置に並ぶきずの間隔が、大きい方のきずの指示長さ以下なら、<b>間隔も含めて1つのきず</b>とする。例：15 mm と 20 mm が間隔10 mm → 15＋10＋20＝45 mm。</li>
+<li><b>断続するきず</b>：<b>深さ</b>も、<b>溶接線に直角な方向の位置</b>も同じとみなせるきずが並んでいて、その間隔が、大きい方のきずの指示長さ以下なら、<b>間隔も含めて1つのきず</b>とする。例：15 mm と 20 mm が間隔10 mm → 15＋10＋20＝45 mm。間隔の方が長ければ、つながない（例：10 mm と14 mm が間隔22 mm → <b>2個のまま</b>）。</li>
 <li>余盛・裏当て金などからの<b>形状エコー</b>は、y と d を計算して、形の位置と一致するかで見分ける。</li>
 </ul>
 <div class="mem"><b>覚え方</b>「<b>長さは、いつも L線</b>」（Length の L）。すき間が「大きい方のきずの長さ以下」なら、つなげて1本。長さは、すき間も足す。</div>
 <h3>きずの分類（JIS Z 3060 附属書G）</h3>
-<p>エコー高さの領域と指示長さで、1類〜4類に分けます。数字が大きいほど、重いきずです。t は母材の厚さで、左右でちがえば薄い方を使います。</p>
+<p>エコー高さの領域と指示長さで、1類〜4類に分けます。数字が大きいほど、重いきずです。t は母材の厚さで、左右でちがえば薄い方を使います。表は、t が18 mm を超え60 mm 以下の場合です。</p>
 <div class="scroll"><table>
 <tr><th>領域</th><th>1類</th><th>2類</th><th>3類</th></tr>
 <tr><td>III（L検出レベルでは II も）</td><td class="nb">t／3 以下</td><td class="nb">t／2 以下</td><td class="nb">t 以下</td></tr>
@@ -926,11 +1050,11 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 </table></div>
 <ul>
 <li>3類を超える長さは<b>4類</b>。</li>
-<li>厚さ18 mm 以下は 18 mm として（6・9・18 mm、領域IV は 4・6・9 mm）、60 mm を超えたら 60 mm として分ける。</li>
+<li>厚さ18 mm 以下は<b>6・9・18 mm</b>（領域IV は 4・6・9 mm）、60 mm を超えたら<b>20・30・60 mm</b>（領域IV は 15・20・30 mm）が境目。</li>
 </ul>
 <p>例：厚さ18 mm・領域III・指示長さ8 mm → 1類は6 mm 以下、2類は9 mm 以下なので <b>2類</b>。</p>
 <div class="mem"><b>覚え方</b>領域III は「<b>1/3・1/2・1倍</b>」。領域IV は1段きびしく「<b>1/4・1/3・1/2</b>」。</div>
-<div class="hot"><b>出題のツボ</b>　直射と一回反射の深さの式／W<sub>0.5S</sub>・W<sub>1.0S</sub>の式／目盛→ビーム路程→深さの続けての計算／H・M・L線の関係と領域I〜IV／L・M検出レベル／走査の名前／<b>指示長さは M検出レベルでも L線</b>／断続するきずの足し方／厚さと屈折角（薄い＝70°）／ジグザグ走査と横割れの走査。</div>
+<div class="hot"><b>出題のツボ</b>　直射と一回反射の深さの式／W<sub>0.5S</sub>・W<sub>1.0S</sub>の式／目盛→ビーム路程→深さの続けての計算／H・M・L線の関係と領域I〜IV／L・M検出レベル／走査の名前／<b>指示長さは M検出レベルでも L線</b>／断続するきずの足し方／厚さと屈折角（薄い＝70°）／ジグザグ走査と横割れの走査／測定範囲の選び方（1スキップが入る範囲）／標準試験片の穴が何目盛に出るか／くさびの温度が上がると屈折角は大きい。</div>
 <div class="nav2"><button class="btn" data-quiz="7">第7章の問題を解く</button><button class="btn g" data-cards="7">第7章の暗記カード</button><button class="btn g" data-next="8">次の章へ</button></div>
 </article>
 <article class="chap" id="ch8" data-title="記録と資格（JIS Z 2305）" hidden>
@@ -959,11 +1083,11 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <tr><td>訓練（受験の前）</td><td><b>40時間</b>（過去5年以内）。レベル1を持ってレベル2を受けるなら、さらに80時間</td></tr>
 <tr><td>経験（認証の前）</td><td><b>3か月</b>。合格した後の認証の申請で証明する</td></tr>
 <tr><td>視力</td><td>近方視力：30 cm 以上離して Jaeger 1 相当の文字が読める（矯正してよい）。色覚：その方法の業務に支障がない。雇用主が証明（過去1年以内）</td></tr>
-<tr><td>一次試験</td><td>一般40問以上＋専門30問以上。<b>それぞれ70 %以上</b>を同時に</td></tr>
+<tr><td>一次試験</td><td>一般40問以上＋専門30問以上。<b>それぞれ70 %以上</b>を、同じ回の試験で取る（片方だけの受け直しはない）</td></tr>
 <tr><td>二次試験</td><td>試験体ごとに70 %以上。報告の義務のある不連続部を見落とすと不合格</td></tr>
-<tr><td>有効期間</td><td>5年。5年目に更新、10年目に再認証</td></tr>
+<tr><td>有効期間</td><td>5年。5年目に更新（書類）、10年目の有効期限の前に<b>再認証試験</b>（レベル1は実技）</td></tr>
 </table></div>
-<div class="mem"><b>覚え方</b><ul><li>勉強が先、仕事が後：<b>訓練40時間</b>は受験の前、<b>経験3か月</b>は合格の後（認証の前）。</li><li>視力は「J1 を 30 cm」（Jaeger 1 相当の字を 30 cm 以上離して読める）。</li><li>有効は5年：5年目に更新、10年目に再認証。</li></ul></div>
+<div class="mem"><b>覚え方</b><ul><li>勉強が先、仕事が後：<b>訓練40時間</b>は受験の前、<b>経験3か月</b>は合格の後（認証の前）。</li><li>視力は「J1 を 30 cm」（Jaeger 1 相当の字を 30 cm 以上離して読める）。</li><li>有効は5年：5年目は更新（書類）、10年目は期限の前に再認証試験。</li></ul></div>
 <h3>レベル1ができること・しないこと</h3>
 <div class="cols">
 <div class="key"><b>できる</b><ul><li>指示書に従って装置を調整し、探傷する</li><li>指示書に書かれた基準で、結果を記録・分類する</li><li>結果を報告する</li></ul></div>
@@ -996,7 +1120,7 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 </ol>
 <h3>試験体3：平板溶接部の斜角探傷（30分）</h3>
 <ol>
-<li>STB-A1：入射点 → STB屈折角 → 測定範囲</li>
+<li>STB-A1：入射点 → 測定範囲 → STB屈折角</li>
 <li>STB-A2：φ4×4 mm で区分線（H・M・L）を作る</li>
 <li>探傷器に屈折角・板厚を入力し、指示書の検出レベルにする</li>
 <li>前後走査しながら少しずつ横へ動かし、検出レベルを超えるエコーを探す</li>
@@ -1010,7 +1134,7 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <li>半径の足し忘れ／0点のずれ／ゲートが別のエコーを拾う</li>
 <li>F／B<sub>F</sub> の符号の取り違え</li>
 <li>接触媒質が落ち着く前に読む</li>
-<li>報告の義務のある不連続部の見落とし（その試験体は不合格）</li>
+<li>報告の義務のある不連続部の見落とし（不合格になる）</li>
 <li>答案に書く値の控え忘れ：探傷器名・探触子の製造番号・試験体番号・音速・0点・入射点・STB屈折角・感度のゲイン</li>
 <li>測定範囲の戻し忘れ：調整のときに広くしたら、探傷の前に指示された範囲（例：125 mm）へ戻す</li>
 <li>斜角で、屈折角と板厚の入力忘れ（y・d の表示が狂う）</li>
@@ -1025,7 +1149,7 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 
 <section class="view" id="v-quiz" hidden>
   <h2>問題集</h2>
-  <p class="note">本試験と同じ「正しいものを一つ選べ」の四択。選択肢の並びは毎回入れ替わります。記録はこの端末の中に残ります（<a href="#data">PC とスマホでそろえる</a>）。</p>
+  <p class="note">本試験と同じ「正しいものを一つ選べ」の四択。選択肢の並びは毎回入れ替わります。記録はこの端末の中に残ります（<a href="#data">PC とスマホでそろえる</a>）。答えの下に、その問題の<b>根拠</b>（協会の類題の番号・JIS の箇条）が出ます（<a href="#src">もとにした資料</a>）。</p>
   <div class="bar">
     <select id="qf-ch" aria-label="章"></select>
     <select id="qf-p" aria-label="区分"><option value="">一般＋専門</option><option value="G">一般だけ</option><option value="S">専門だけ</option></select>
@@ -1069,7 +1193,7 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <tr><th>形式</th><td>四者択一のマークシート（「正しいものを一つ選べ」）</td></tr>
 <tr><th>問題数</th><td>一般試験 40問以上（基礎知識）＋専門試験 30問以上（NDTの適用）</td></tr>
 <tr><th>時間</th><td>あわせて120分（退出は開始60〜110分の間だけ）</td></tr>
-<tr><th>合格</th><td>一般・専門の<b>それぞれ70 %以上</b>を同時に</td></tr>
+<tr><th>合格</th><td>一般・専門の<b>それぞれ70 %以上</b>を、同じ回の試験で取る（片方だけの受け直しはない）</td></tr>
 <tr><th>持ち物</th><td>受験票・調査票（写真2枚を貼り自筆署名）、HBかBの鉛筆、消しゴム、<b>関数電卓</b>（プログラム電卓・電子手帳は不可）、写真付き身分証、時計（時計機能だけの物）。書籍の持込みは不可、車での来場も不可</td></tr>
 <tr><th>受験料</th><td>24,200円（税込・2027年春期から）</td></tr>
 </table></div>
@@ -1083,7 +1207,7 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <tr><td>平板溶接部（厚さ約18 mm）の斜角探傷：STB-A1で入射点・屈折角・測定範囲、STB-A2で区分線、きずの領域と指示長さ</td><td class="r">30分</td></tr>
 <tr><td>データ整理と答案（マークシート）</td><td class="r">40分</td></tr>
 </table></div>
-<p class="note">試験体ごとに70 %以上が必要。各試験体に「報告の義務のある不連続部」があり、見落とすとその試験体は点にならない。二次だけ落ちた場合は、次回と次々回に二次から受け直せる。</p>
+<p class="note">試験体ごとに70 %以上が必要。各試験体に「報告の義務のある不連続部」があり、これを検出して報告できないと、不合格になる。二次だけ落ちた場合は、次回と次々回に二次から受け直せる。</p>
 </div>
 </div>
 <h3>正答率が低かった題目（レベル1・協会の公表）</h3>
@@ -1111,7 +1235,7 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <li><span class="t">12月</span><span>協会の教科書と問題集を注文（協会サイトのマイページ）。訓練40時間と視力証明の段取りを決める。テキスト第1〜3章（基礎・音場・dB）。計算ドリルを毎日10分。</span></li>
 <li><span class="t">1月前半</span><span>第4〜5章（装置・試験片・調整）。協会サイトで春期の日程表と申請書を確認。</span></li>
 <li><span class="t">1月下旬〜<wbr>2月上旬</span><span><b>受験申請</b>（簡易書留・必着）。第6〜7章（垂直探傷・斜角探傷・JIS G 0801・JIS Z 3060）。</span></li>
-<li><span class="t">2月</span><span>このページの問題集と協会の問題集を1周。まちがえた問題だけ2周目（今日の復習は毎日つづける）。協会の「NDTフラッシュ」のUTレベル1の回を読む。</span></li>
+<li><span class="t">2月</span><span>このページの問題集と協会の問題集を1周。まちがえた問題だけ2周目（今日の復習は毎日つづける）。<b>協会が公開している類題</b>（「NDTフラッシュ」のレベル1・84問）を、紙に答えを書いて解く（<a href="#src">一覧とリンク</a>）。</span></li>
 <li><span class="t">3月上旬</span><span>受験票が届く（写真・署名）。模擬試験を3回以上、一般・専門とも安定して70 %を超えるまで。暗記カードの一覧（直前まとめ）で、答えをかくして全部言えるか確かめる。</span></li>
 <li><span class="t">3月下旬</span><span><b>一次試験</b>（120分・関数電卓）。前の日は暗記カードの一覧を通して読む。</span></li>
 <li><span class="t">4〜6月</span><span>実技の準備（第9章）。実機で角材→板材→溶接部を時間を計って通しで練習。二次試験は5・6月。</span></li>
@@ -1131,8 +1255,29 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 <li><b>超音波探傷試験実技参考書 2022</b>（6,050円）…実技の準備用。</li>
 <li><b>超音波探傷入門（パソコンによる実技演習）DL版 2025</b>…パソコンで探傷器の操作を練習する教材。値段と動く環境は協会のサイトで確かめる。</li>
 </ul>
-<div class="key"><b>このページの問題について</b>　本試験の問題は公開されていません。ここの問題は、協会の訓練用シラバスと、協会誌の解説記事「NDTフラッシュ」（近年の出題の類題解説：UTレベル1は2025年10月・2024年4月・2022年7月・2021年3月・2019年8月・2018年5月・2017年10月の各号）で示された出題の傾向と、上の「正答率が低かった題目」をもとに作ったオリジナルです。規格の細かい数値は版で変わることがあるので、最終的には協会の教科書で確かめてください。</div>
+<div class="key"><b>このページの問題について</b>　本試験の問題は公開されていません。ここの問題は、協会が「NDTフラッシュ」で公開している<b>近年の出題の類題</b>（UTレベル1の14回・84問と、厚さ測定レベル1の11回・62問）を1問ずつ読み、どの類題にも対応する問題があるようにして、JIS の条文と照らして作りました。文と数値は自作で、協会の問題の写しではありません。1問ごとに、答えの下に根拠を出します。一覧は「<a href="#src">もとにした資料</a>」。規格の細かい数値は版で変わることがあるので、最終的には協会の教科書で確かめてください。</div>
 <p class="note">出典：日本非破壊検査協会「資格試験実施案内〈新規・再試〉EA2（Rev.20260701）」「認証制度のご案内 GA1」「新規受験申請から資格証明書取得までの概要 EA1」「新規試験日程表 2026年秋期 SA1-2」「UT実技試験における超音波探傷器について〈2027年春期試験用〉EA7-1」「UTレベル1 訓練用シラバス」、NDTフラッシュ Vol.75 No.3・No.9（試験結果）、「UT新規一次試験結果について」（<a href="https://www.jsndi.jp/wp/wp-content/uploads/2026/10/2026spring_ut.pdf">2026年春期</a>・<a href="https://www.jsndi.jp/wp/wp-content/uploads/2026/10/2025autumn_ut.pdf">2025年秋期</a>・<a href="https://www.jsndi.jp/wp/wp-content/uploads/2026/10/2025spring_ut.pdf">2025年春期</a>・<a href="https://www.jsndi.jp/wp/wp-content/uploads/2026/10/2024autumn_ut.pdf">2024年秋期</a>）、<a href="https://www.jsndi.jp/wp/wp-content/uploads/2026/10/GA2_shikennaiyou_book_20260701.pdf">試験内容と参考書の一覧 GA2</a>。<a href="https://www.jsndi.jp/qualification/">協会の資格試験のページ</a>　問い合わせ：認証事業本部 03-5609-4014（平日）</p>
+</section>
+
+<section class="view" id="v-src" hidden>
+<h2>もとにした資料</h2>
+<p>本試験の問題は公開されていません。公開されている中で本番にいちばん近いのは、協会の機関誌の連載「<b>NDTフラッシュ</b>」です。近年の出題の<b>類題</b>が、解説つきで載っています。この独学帳の問題は、下の記事の類題と JIS の条文をもとに作りました。文と数値は自作で、写しではありません。</p>
+<div class="hot"><b>使い方</b>　この独学帳を1周したら、下の<b>レベル1の類題を、協会の原文で</b>解いてみてください。本番の言い回しと図に慣れるのに、いちばん役立ちます。答えと解説は、それぞれの記事に載っています。</div>
+<div id="srcs"></div>
+<h3>古い記事を読むときの注意</h3>
+<ul>
+<li>2018年秋期から、「誤っているものを選べ」の問題は出なくなりました。古い記事には、その形の問題もあります。</li>
+<li>古い記事の数値や記号には、前の版の JIS によるものがあります。今の版とちがう所は、この独学帳と協会の教科書の方を見てください。</li>
+<li>2016年までの記事は、協会のサイトから無くなっているので、保存庫（Internet Archive）にある写しへつないでいます。開くのに時間がかかることがあります。</li>
+</ul>
+<h3>確かめられていないこと</h3>
+<ul>
+<li><b>本試験の問題そのもの</b>（非公開）。この独学帳の問題が、そのまま出るわけではありません。</li>
+<li><b>協会の教科書と問題集の中身</b>（有料の本）。どちらも出題の範囲なので、必ず一緒に使ってください（<a href="#guide">受験ガイド</a>）。</li>
+<li><b>JIS G 0801 の2023年版の全文</b>。2023年版を扱った協会の記事と、2008年版の文で確かめました。</li>
+<li>NDTフラッシュの2016年6月号と10月号は、原文が手に入りませんでした。</li>
+</ul>
+<p><a class="btn" href="#quiz">問題集へ</a></p>
 </section>
 
 <section class="view" id="v-data" hidden>
@@ -1160,9 +1305,11 @@ textarea{font:inherit;font-size:16px;line-height:1.4;width:100%;color:var(--ink)
 </section>
 </main>
 <footer class="wrap foot">
-<p class="note">記録はこの端末の中に残ります（<a href="#data">PC とスマホで記録をそろえる</a>）。このページは個人の独学用に作った非公式の教材で、日本非破壊検査協会が作った物ではありません。</p>
+<p class="note">記録はこの端末の中に残ります（<a href="#data">PC とスマホで記録をそろえる</a>）。このページは個人の独学用に作った非公式の教材で、日本非破壊検査協会が作った物ではありません。問題と説明の根拠は「<a href="#src">もとにした資料</a>」にあります。</p>
 </footer>
 <script src="data.js"></script>
+<script src="src.js"></script>
+<script src="fig.js"></script>
 <script src="app.js"></script>
 <script src="drill.js"></script>
 <script src="mock.js"></script>

@@ -45,7 +45,7 @@ async function waitFor(expr, ms) {
 }
 const BOOT = "document.querySelectorAll('#toc button').length === 9 && !!document.querySelector('#scope svg') && document.title === 'UTレベル1 独学帳'";
 const SWREADY = "Promise.race([navigator.serviceWorker.ready.then((r) => !!r.active && r.active.state === 'activated'), new Promise((r) => setTimeout(() => r(false), 1000))])";
-const NEED = ['', 'index.html', 'data.js', 'app.js', 'drill.js', 'mock.js', 'cards.js', 'manifest.webmanifest',
+const NEED = ['', 'index.html', 'data.js', 'src.js', 'fig.js', 'app.js', 'drill.js', 'mock.js', 'cards.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'].map((f) => new URL(f, base).href);
 
 try {

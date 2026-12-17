@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var U = window.UT; if (!U) return;
-  var $ = U.$, box = $('#mock'), KEY = 'ut1-mock-v1';
+  var $ = U.$, box = $('#mock'), KEY = 'ut1-mock-v1', UTR = window.UTR, UTF = window.UTF;
   if (!box) return;
   var MODES = {
     full: {g: 40, s: 30, min: 120, n: '本番形式（一般40問・専門30問・120分）'},
@@ -55,10 +55,10 @@
         '<div class="nav2"><button class="btn" type="button" data-mk="grade">採点する</button><button class="btn g" type="button" data-mk="back">問題に戻る</button></div></div>';
     }
     h += '<div class="card"><div class="qh"><span>' + (isG ? '一般' : '専門') + ' ' + no + ' / ' + tot + '</span><span>第' + q.ch + '章</span></div><div class="qt">' + U.fmt(q.q) + '</div>';
-    if (q.fig && U.FIG[q.fig]) h += '<figure>' + U.FIG[q.fig]() + '</figure>';
-    h += '<div class="chs">' + ord.map(function (k, j) {
+    h += UTF.stem(q, U.FIG);
+    h += '<div class="chs' + (q.cf ? ' fig4' : '') + '">' + ord.map(function (k, j) {
       var on = M.ans[M.i] === k;
-      return '<button type="button" class="ch' + (on ? ' sel' : '') + '" data-k="' + k + '" aria-pressed="' + on + '"><span class="k">' + (j + 1) + '</span><span>' + U.fmt(q.c[k]) + '</span></button>';
+      return '<button type="button" class="ch' + (on ? ' sel' : '') + '" data-k="' + k + '" aria-pressed="' + on + '"><span class="k">' + (j + 1) + '</span>' + UTF.choice(q, k, U.fmt) + '</button>';
     }).join('') + '</div>';
     h += '<div class="nav2"><button class="btn g" type="button" data-mk="prev"' + (M.i === 0 ? ' disabled' : '') + '>前へ</button>' +
       '<button class="btn" type="button" data-mk="next"' + (M.i === M.ids.length - 1 ? ' disabled' : '') + '>次へ</button></div>' +
@@ -108,9 +108,9 @@
       h += '<h3>まちがえた問題・未回答（' + wrong.length + '問）</h3>' + wrong.map(function (i) {
         var q = byId(m.ids[i]), a = m.ans[i];
         return '<details><summary>' + (i < m.ng ? '一般 ' + (i + 1) : '専門 ' + (i - m.ng + 1)) + '（第' + q.ch + '章・' + q.id + '）' + (a < 0 ? '　未回答' : '') + '</summary>' +
-          '<p>' + U.fmt(q.q) + '</p>' + (q.fig && U.FIG[q.fig] ? '<figure>' + U.FIG[q.fig]() + '</figure>' : '') +
-          (a >= 0 ? '<p><b class="fail">あなたの答え</b>　' + U.fmt(q.c[a]) + '</p>' : '') +
-          '<p><b class="pass">正解</b>　' + U.fmt(q.c[q.a]) + '</p><div class="ex">' + U.fmt(q.e) + '</div></details>';
+          '<p>' + U.fmt(q.q) + '</p>' + UTF.stem(q, U.FIG) +
+          (a >= 0 ? '<p><b class="fail">あなたの答え</b>　' + UTF.choice(q, a, U.fmt) + '</p>' : '') +
+          '<p><b class="pass">正解</b>　' + UTF.choice(q, q.a, U.fmt) + '</p><div class="ex">' + U.fmt(q.e) + UTR.html(q) + '</div></details>';
       }).join('');
     }
     box.innerHTML = h;

@@ -289,6 +289,11 @@ for v, R in results.items():
         if len(ps) < 2 or norm(ex_) not in ptx[ps[-1]]:
             split.append('%s の解説（%s ページ）' % (qid, ps[-1] + 1 if ps else '?'))
     ok('問題と選択肢・答えと解説が、それぞれ1ページに収まる', not split, split[:10] or len(meta['qa']))
+    nt = meta['flow']['notes']
+    apart = [(x['t'], R['pos'].get('b%d' % x['r']), R['pos'].get('b%d' % x['n'])) for x in nt
+             if (R['pos'].get('b%d' % x['r']) or (0,))[0] != (R['pos'].get('b%d' % x['n']) or (-1,))[0]]
+    ok('表のすぐ下の注が、表の最後の行と同じページにある', nt and not apart, apart or len(nt))
+    ok('図を選ぶ問題の図が全部あり、どの解説にも根拠がある', meta['figs'] == meta['svgs'] and meta['refsN'] == len(meta['ids']), '図 %d / %d・根拠 %d / %d' % (meta['svgs'], meta['figs'], meta['refsN'], len(meta['ids'])))
     card_missing = [c for c in meta['cards'] if norm(c) not in flat]
     ok('暗記カードが全部ある', not card_missing, card_missing[:3] or len(meta['cards']))
     dm = [a for x in meta['drill'] for a in x if a not in full]

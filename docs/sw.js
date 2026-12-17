@@ -1,8 +1,8 @@
 /* UTレベル1 独学帳：電波が無くても開けるように、ページの部品を端末にしまう。
    中身（index.html や *.js）を直したら V を上げる。上げると、次に開いた時に新しい部品へ入れ替わる */
-var V = 'ut1-2026-12-16b';
+var V = 'ut1-2026-12-17a';
 var FONT = 'ut1-fonts';
-var FILES = ['./', 'index.html', 'data.js', 'app.js', 'drill.js', 'mock.js', 'cards.js', 'manifest.webmanifest',
+var FILES = ['./', 'index.html', 'data.js', 'src.js', 'fig.js', 'app.js', 'drill.js', 'mock.js', 'cards.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
